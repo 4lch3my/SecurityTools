@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Peter Stewart — Security Tools</title>
+    <meta name="description" content="Curated cybersecurity tools and resources organized by discipline, category, and subcategory. Verified official links only.">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+/* =====================================================================
+ * SecurityTools — Exact visual style & CSS from peter-stewart.com/projects
+ * Plus cohesive monochrome glass extensions for category/table browsing.
+ * ===================================================================== */
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #08090c;
+    color: #f3f4f6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle vignette background */
+.vignette {
+    background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(8, 9, 12, 0.75) 100%);
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Subtle top gradient backdrop so fixed header stays legible on scroll */
+.topbar-fade {
+    background: linear-gradient(
+        to bottom,
+        rgba(8, 9, 12, 0.85) 0%,
+        rgba(8, 9, 12, 0.45) 70%,
+        transparent 100%
+    );
+}
+
+/* Clickable Project / Tool Box (Frosted Glass + Cursor Spotlight Glow) */
+.project-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(12, 12, 16, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+/* Radial glow around the cursor inside the box */
+.project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        360px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 255, 255, 0.08),
+        transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Subtle glowing border highlight following the cursor */
+.project-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+        240px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 255, 255, 0.32),
+        transparent 70%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(16, 17, 23, 0.68);
+    box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.65);
+}
+
+.project-card:hover::before,
+.project-card:hover::after {
+    opacity: 1;
+}
+
+/* External arrow hover animation */
+.ext-arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .ext-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* Search input styling */
+.search-input {
+    background: rgba(12, 12, 16, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Frosted-glass filter pills (disciplines, subcategories, view toggles) */
+.filter-pill {
+    background: rgba(12, 12, 16, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    color: #a1a1aa;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.filter-pill:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e4e4e7;
+}
+
+.filter-pill[aria-pressed="true"] {
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f4f4f5;
+}
+
+.filter-pill:focus-visible {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Styled select dropdown matching .search-input */
+.glass-select {
+    background: rgba(12, 12, 16, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d4d4d8;
+    transition: border-color 0.2s ease, background 0.2s ease;
+    cursor: pointer;
+}
+
+.glass-select:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.glass-select:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.glass-select option {
+    background-color: #0c0c10;
+    color: #e4e4e7;
+}
+
+/* Frosted glass container for compact table view & info strips */
+.glass-panel {
+    background: rgba(12, 12, 16, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.catalog-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.catalog-table thead th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 0.05em;
+    color: #71717a;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    white-space: nowrap;
+}
+
+.catalog-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background-color 0.18s ease;
+}
+
+.catalog-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.catalog-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.catalog-table tbody td {
+    padding: 0.9rem 1.15rem;
+    vertical-align: top;
+}
+
+/* Subtle inline link pill for secondary GitHub / official links */
+.link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    line-height: 1;
+    padding: 0.32rem 0.55rem;
+    border-radius: 0.375rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    color: #a1a1aa;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    white-space: nowrap;
+}
+
+.link-pill:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f4f4f5;
+}
+
+/* Subtle nav link indicator */
+.nav-link {
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-link[aria-current="page"] {
+    color: #f4f4f5;
+}
+
+/* View transition */
+@keyframes viewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.view-enter {
+    animation: viewFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thin subtle dark scrollbars for horizontal tab strips and tables */
+.thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.12) transparent;
+}
+
+.thin-scroll::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .view-enter {
+        animation: none;
+    }
+    .project-card,
+    .ext-arrow {
+        transition: none;
+    }
+}
+    </style>
+</head>
+<body class="relative select-none text-zinc-300 flex flex-col min-h-screen">
+
+    <!-- Signature Floating Dots Canvas -->
+    <canvas id="dotsCanvas" class="fixed inset-0 w-full h-full z-0 pointer-events-none"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="topbar-fade fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-6 sm:px-12 py-6 sm:py-8">
+        <a id="brandLink" href="https://peter-stewart.com/projects" class="text-sm font-mono tracking-tight text-zinc-400 hover:text-white transition-colors focus:outline-none">
+            ps.
+        </a>
+    </header>
+
+    <!-- Main Content Stage -->
+    <main id="appMain" class="relative z-10 w-full flex-1 pt-28 pb-16 px-6 sm:px-12 max-w-[1400px] mx-auto flex flex-col select-text">
+        <noscript>
+            <div class="glass-panel rounded-xl p-6 text-sm font-mono text-zinc-400">
+                JavaScript is required to browse and search the security tools catalog.
+            </div>
+        </noscript>
+    </main>
+
+    <!-- Bottom-of-Page Footer -->
+    <footer class="relative z-10 w-full py-6 text-center whitespace-nowrap pointer-events-none mt-auto">
+        <span id="footerText" class="font-mono text-[10.5px] tracking-[0.04em]" style="color: rgba(148, 163, 184, 0.35);">
+            Designed by 4lch3my&trade; - Copyright 2026
+        </span>
+    </footer>
+
+    <!-- Editable Catalog Data -->
+    <script>
+/* =====================================================================
+ * SECURITY TOOLS CATALOG — EDITABLE DATA
+ * ---------------------------------------------------------------------
+ * Edit directly here in GitHub, cPanel, or any hosting file manager.
+ * No build step, database, or admin backend is required.
+ *
+ * HOW TO ADD A NEW TOOL:
+ *   1. Find the category inside `categories: [...]` below.
+ *   2. Paste the template below inside that category's `tools: [...]` array.
+ *   3. Don't forget the trailing comma after the previous item.
+ *   4. Subcategory filter tabs and ALL counts update automatically!
+ *
+ *   Tool template:
+ *   {
+ *       name: "Tool Name",
+ *       subcategory: "Subcategory Name",
+ *       desc: "Short one-sentence description of what it does.",
+ *       url: "https://official-website.example",
+ *       github: "https://github.com/org/repo", // optional — omit if closed-source
+ *       tags: ["cli", "free", "cross-platform"]  // optional — used for search
+ *   },
+ *
+ * HOW TO ADD A NEW CATEGORY:
+ *   Paste this template inside `categories: [...]`:
+ *   {
+ *       id: "my-category",              // URL slug (#/category/my-category)
+ *       code: "NEW",                    // Short 2-3 char monospace badge
+ *       name: "My Category",            // Display title
+ *       discipline: "Offensive",        // One of `disciplines` below
+ *       desc: "One-line category description.",
+ *       tools: [ ... ]
+ *   },
+ *
+ * SAFETY NOTE:
+ *   Only use verified official https:// links. Do not add third-party
+ *   mirrors, URL shorteners, or unverified downloads.
+ * ===================================================================== */
+
+window.SECURITY_TOOLS_CATALOG = {
+    siteConfig: {
+        brandLabel: "ps.",
+        brandUrl: "https://peter-stewart.com/projects",
+        title: "security tools",
+        subtitle: "curated cybersecurity catalog. verified tools & official links only.",
+        footerText: "Designed by 4lch3my™ - Copyright 2026"
+    },
+
+    disciplines: ["Offensive", "Defensive", "Intel & Recon", "Learning"],
+
+    categories: [
+        /* -------------------------------------------------------------
+         * OFFENSIVE
+         * ------------------------------------------------------------- */
+        {
+            id: "ai",
+            code: "AI",
+            name: "AI Security",
+            discipline: "Offensive",
+            desc: "Break and harden the machines that think. LLM red teaming, adversarial ML, and guardrails.",
+            tools: [
+                {
+                    name: "Garak",
+                    subcategory: "LLM Red Teaming & Scanners",
+                    desc: "Open-source LLM vulnerability scanner that probes models for prompt injection, leakage, and jailbreaks.",
+                    url: "https://garak.ai/",
+                    github: "https://github.com/NVIDIA/garak",
+                    tags: ["llm", "scanner", "python", "nvidia"]
+                },
+                {
+                    name: "PyRIT",
+                    subcategory: "LLM Red Teaming & Scanners",
+                    desc: "Microsoft's Python Risk Identification Tool for automated generative AI red teaming assessments.",
+                    url: "https://azure.github.io/PyRIT/",
+                    github: "https://github.com/Azure/PyRIT",
+                    tags: ["llm", "red-team", "python", "microsoft"]
+                },
+                {
+                    name: "Promptfoo",
+                    subcategory: "LLM Red Teaming & Scanners",
+                    desc: "CLI and library for evaluating prompts and running automated red-team tests against LLM applications.",
+                    url: "https://www.promptfoo.dev/",
+                    github: "https://github.com/promptfoo/promptfoo",
+                    tags: ["llm", "eval", "red-team", "cli"]
+                },
+                {
+                    name: "Adversarial Robustness Toolbox",
+                    subcategory: "Adversarial ML",
+                    desc: "Python library for ML evasion, poisoning, extraction, and inference attacks and defenses.",
+                    url: "https://adversarial-robustness-toolbox.org/",
+                    github: "https://github.com/Trusted-AI/adversarial-robustness-toolbox",
+                    tags: ["ml", "evasion", "poisoning", "python"]
+                },
+                {
+                    name: "Giskard",
+                    subcategory: "Adversarial ML",
+                    desc: "Open-source testing framework for scanning AI and LLM models for hallucinations, bias, and security issues.",
+                    url: "https://www.giskard.ai/",
+                    github: "https://github.com/Giskard-AI/giskard",
+                    tags: ["ml", "llm", "testing", "python"]
+                },
+                {
+                    name: "NeMo Guardrails",
+                    subcategory: "Guardrails & Defenses",
+                    desc: "NVIDIA toolkit for adding programmable topical, safety, and security guardrails to LLM apps.",
+                    url: "https://github.com/NVIDIA/NeMo-Guardrails",
+                    github: "https://github.com/NVIDIA/NeMo-Guardrails",
+                    tags: ["llm", "guardrails", "defense", "nvidia"]
+                },
+                {
+                    name: "OWASP GenAI Security Project",
+                    subcategory: "AI Security Frameworks",
+                    desc: "Community-driven guidance including the OWASP Top 10 for LLM and generative AI applications.",
+                    url: "https://genai.owasp.org/",
+                    github: "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications",
+                    tags: ["owasp", "standard", "llm", "guide"]
+                },
+                {
+                    name: "MITRE ATLAS",
+                    subcategory: "AI Security Frameworks",
+                    desc: "Knowledge base of adversary tactics, techniques, and case studies targeting AI-enabled systems.",
+                    url: "https://atlas.mitre.org/",
+                    github: "https://github.com/mitre-atlas/atlas-data",
+                    tags: ["mitre", "framework", "threat-model"]
+                }
+            ]
+        },
+
+        {
+            id: "web-app",
+            code: "WEB",
+            name: "Web Application",
+            discipline: "Offensive",
+            desc: "Intercept, fuzz, scan, and exploit modern web applications.",
+            tools: [
+                {
+                    name: "Burp Suite",
+                    subcategory: "Proxies & Interception",
+                    desc: "Industry-standard intercepting proxy and testing platform for web application security assessments.",
+                    url: "https://portswigger.net/burp",
+                    tags: ["proxy", "scanner", "web", "gui"]
+                },
+                {
+                    name: "OWASP ZAP",
+                    subcategory: "Proxies & Interception",
+                    desc: "Free, open-source web application security scanner and intercepting proxy maintained by Checkmarx/OWASP.",
+                    url: "https://www.zaproxy.org/",
+                    github: "https://github.com/zaproxy/zaproxy",
+                    tags: ["proxy", "scanner", "oss", "owasp"]
+                },
+                {
+                    name: "Caido",
+                    subcategory: "Proxies & Interception",
+                    desc: "Lightweight, modern web security auditing proxy built in Rust with a fast browser-based UI.",
+                    url: "https://caido.io/",
+                    tags: ["proxy", "rust", "modern", "web"]
+                },
+                {
+                    name: "mitmproxy",
+                    subcategory: "Proxies & Interception",
+                    desc: "Interactive TLS-capable intercepting HTTP/HTTPS proxy with scriptable Python add-ons.",
+                    url: "https://mitmproxy.org/",
+                    github: "https://github.com/mitmproxy/mitmproxy",
+                    tags: ["proxy", "python", "cli", "oss"]
+                },
+                {
+                    name: "ffuf",
+                    subcategory: "Fuzzing & Discovery",
+                    desc: "Fast web fuzzer written in Go for directory, parameter, vhost, and endpoint brute-forcing.",
+                    url: "https://github.com/ffuf/ffuf",
+                    github: "https://github.com/ffuf/ffuf",
+                    tags: ["fuzzer", "go", "cli", "content-discovery"]
+                },
+                {
+                    name: "Feroxbuster",
+                    subcategory: "Fuzzing & Discovery",
+                    desc: "Fast, recursive content discovery tool written in Rust for uncovering hidden web paths.",
+                    url: "https://epi052.github.io/feroxbuster/",
+                    github: "https://github.com/epi052/feroxbuster",
+                    tags: ["fuzzer", "rust", "cli", "recursive"]
+                },
+                {
+                    name: "Gobuster",
+                    subcategory: "Fuzzing & Discovery",
+                    desc: "Versatile Go brute-forcer for URIs, DNS subdomains, virtual hosts, and cloud storage buckets.",
+                    url: "https://github.com/OJ/gobuster",
+                    github: "https://github.com/OJ/gobuster",
+                    tags: ["bruteforce", "go", "cli", "dns"]
+                },
+                {
+                    name: "sqlmap",
+                    subcategory: "Injection & Exploitation",
+                    desc: "Automated tool for detecting and exploiting SQL injection flaws and taking over database servers.",
+                    url: "https://sqlmap.org/",
+                    github: "https://github.com/sqlmapproject/sqlmap",
+                    tags: ["sqli", "exploitation", "python", "cli"]
+                },
+                {
+                    name: "Dalfox",
+                    subcategory: "Injection & Exploitation",
+                    desc: "Parameter analysis and XSS scanning utility written in Go with DOM and blind XSS verification.",
+                    url: "https://github.com/hahwul/dalfox",
+                    github: "https://github.com/hahwul/dalfox",
+                    tags: ["xss", "go", "scanner", "cli"]
+                },
+                {
+                    name: "Nikto",
+                    subcategory: "Web Scanners",
+                    desc: "Classic open-source web server scanner checking for dangerous files, outdated software, and misconfigs.",
+                    url: "https://cirt.net/Nikto2",
+                    github: "https://github.com/sullo/nikto",
+                    tags: ["scanner", "perl", "cli", "web"]
+                },
+                {
+                    name: "Nuclei",
+                    subcategory: "Web Scanners",
+                    desc: "Fast, customizable vulnerability scanner driven by community-curated YAML detection templates.",
+                    url: "https://docs.projectdiscovery.io/tools/nuclei/overview",
+                    github: "https://github.com/projectdiscovery/nuclei",
+                    tags: ["scanner", "yaml", "go", "cve"]
+                }
+            ]
+        },
+
+        {
+            id: "api",
+            code: "API",
+            name: "API Security",
+            discipline: "Offensive",
+            desc: "Probe REST, GraphQL, gRPC, and JWT endpoints for logic and auth flaws.",
+            tools: [
+                {
+                    name: "Bruno",
+                    subcategory: "Testing & Clients",
+                    desc: "Fast, offline-first, Git-friendly open-source API client storing collections as plain text files.",
+                    url: "https://www.usebruno.com/",
+                    github: "https://github.com/usebruno/bruno",
+                    tags: ["rest", "graphql", "offline", "oss"]
+                },
+                {
+                    name: "Hoppscotch",
+                    subcategory: "Testing & Clients",
+                    desc: "Open-source web-based API development ecosystem supporting REST, GraphQL, and WebSockets.",
+                    url: "https://hoppscotch.io/",
+                    github: "https://github.com/hoppscotch/hoppscotch",
+                    tags: ["rest", "graphql", "websocket", "oss"]
+                },
+                {
+                    name: "Arjun",
+                    subcategory: "Endpoint & Parameter Discovery",
+                    desc: "HTTP parameter discovery suite that finds hidden GET, POST, and JSON parameters in APIs.",
+                    url: "https://github.com/s0md3v/Arjun",
+                    github: "https://github.com/s0md3v/Arjun",
+                    tags: ["parameters", "python", "cli", "recon"]
+                },
+                {
+                    name: "Kiterunner",
+                    subcategory: "Endpoint & Parameter Discovery",
+                    desc: "Context-aware API endpoint discovery tool designed to brute-force REST routes and verbs.",
+                    url: "https://github.com/assetnote/kiterunner",
+                    github: "https://github.com/assetnote/kiterunner",
+                    tags: ["routes", "rest", "go", "assetnote"]
+                },
+                {
+                    name: "jwt_tool",
+                    subcategory: "Auth & GraphQL Testing",
+                    desc: "Toolkit for validating, forging, scanning, and exploiting JSON Web Token implementations.",
+                    url: "https://github.com/ticarpi/jwt_tool",
+                    github: "https://github.com/ticarpi/jwt_tool",
+                    tags: ["jwt", "auth", "python", "cli"]
+                },
+                {
+                    name: "GraphQL Voyager",
+                    subcategory: "Auth & GraphQL Testing",
+                    desc: "Interactive graph visualization tool for mapping and inspecting any GraphQL API schema.",
+                    url: "https://apis.guru/graphql-voyager/",
+                    github: "https://github.com/graphql-kit/graphql-voyager",
+                    tags: ["graphql", "schema", "visual"]
+                },
+                {
+                    name: "OWASP API Security Top 10",
+                    subcategory: "Standards & Guides",
+                    desc: "Authoritative reference detailing the ten most critical web API security risks and mitigations.",
+                    url: "https://owasp.org/www-project-api-security/",
+                    github: "https://github.com/OWASP/API-Security",
+                    tags: ["owasp", "standard", "reference"]
+                }
+            ]
+        },
+
+        {
+            id: "network",
+            code: "NET",
+            name: "Network",
+            discipline: "Offensive",
+            desc: "Map networks, capture traffic, pivot across subnets, and audit protocols.",
+            tools: [
+                {
+                    name: "Nmap",
+                    subcategory: "Port & Service Scanning",
+                    desc: "Standard open-source network scanner for host discovery, port scanning, OS detection, and NSE scripts.",
+                    url: "https://nmap.org/",
+                    github: "https://github.com/nmap/nmap",
+                    tags: ["scanner", "ports", "nse", "cli"]
+                },
+                {
+                    name: "Masscan",
+                    subcategory: "Port & Service Scanning",
+                    desc: "Asynchronous TCP port scanner capable of scanning large IP ranges at very high packet rates.",
+                    url: "https://github.com/robertdavidgraham/masscan",
+                    github: "https://github.com/robertdavidgraham/masscan",
+                    tags: ["scanner", "fast", "c", "cli"]
+                },
+                {
+                    name: "RustScan",
+                    subcategory: "Port & Service Scanning",
+                    desc: "Fast modern port scanner that quickly discovers open ports and hands them directly to Nmap.",
+                    url: "https://github.com/bee-san/RustScan",
+                    github: "https://github.com/bee-san/RustScan",
+                    tags: ["scanner", "rust", "cli", "nmap"]
+                },
+                {
+                    name: "Wireshark",
+                    subcategory: "Packet Capture & Analysis",
+                    desc: "Widely used graphical network protocol analyzer for deep packet inspection and troubleshooting.",
+                    url: "https://www.wireshark.org/",
+                    tags: ["pcap", "gui", "protocols", "oss"]
+                },
+                {
+                    name: "tcpdump",
+                    subcategory: "Packet Capture & Analysis",
+                    desc: "Lightweight command-line packet analyzer for capturing and filtering network traffic on Unix systems.",
+                    url: "https://www.tcpdump.org/",
+                    github: "https://github.com/the-tcpdump-group/tcpdump",
+                    tags: ["pcap", "cli", "linux", "oss"]
+                },
+                {
+                    name: "Chisel",
+                    subcategory: "Tunneling & Pivoting",
+                    desc: "Fast TCP/UDP tunnel transported over HTTP and secured via SSH for pivoting through restricted networks.",
+                    url: "https://github.com/jpillora/chisel",
+                    github: "https://github.com/jpillora/chisel",
+                    tags: ["tunnel", "pivot", "go", "socks"]
+                },
+                {
+                    name: "Ligolo-ng",
+                    subcategory: "Tunneling & Pivoting",
+                    desc: "Advanced tunneling tool using a TUN interface for transparent, high-speed network pivoting.",
+                    url: "https://github.com/nicocha30/ligolo-ng",
+                    github: "https://github.com/nicocha30/ligolo-ng",
+                    tags: ["tunnel", "pivot", "go", "tun"]
+                },
+                {
+                    name: "Bettercap",
+                    subcategory: "Protocol & MITM Utilities",
+                    desc: "Modular Swiss army knife for network reconnaissance, MITM attacks, Wi-Fi, and BLE auditing.",
+                    url: "https://www.bettercap.org/",
+                    github: "https://github.com/bettercap/bettercap",
+                    tags: ["mitm", "wifi", "ble", "go"]
+                },
+                {
+                    name: "Responder",
+                    subcategory: "Protocol & MITM Utilities",
+                    desc: "LLMNR, NBT-NS, and mDNS poisoner with rogue authentication servers for internal network testing.",
+                    url: "https://github.com/lgandx/Responder",
+                    github: "https://github.com/lgandx/Responder",
+                    tags: ["llmnr", "ntlm", "python", "ad"]
+                }
+            ]
+        },
+
+        {
+            id: "cloud-containers",
+            code: "CLD",
+            name: "Cloud & Containers",
+            discipline: "Offensive",
+            desc: "Audit AWS, Azure, GCP, Kubernetes clusters, containers, and IaC manifests.",
+            tools: [
+                {
+                    name: "Prowler",
+                    subcategory: "Cloud Posture & Auditing",
+                    desc: "Open-source security tool for cloud posture assessments, compliance, and incident readiness.",
+                    url: "https://prowler.com/",
+                    github: "https://github.com/prowler-cloud/prowler",
+                    tags: ["aws", "azure", "gcp", "cspm"]
+                },
+                {
+                    name: "ScoutSuite",
+                    subcategory: "Cloud Posture & Auditing",
+                    desc: "Multi-cloud security auditing tool that collects configuration data for offline HTML review.",
+                    url: "https://github.com/nccgroup/ScoutSuite",
+                    github: "https://github.com/nccgroup/ScoutSuite",
+                    tags: ["aws", "azure", "gcp", "python"]
+                },
+                {
+                    name: "Pacu",
+                    subcategory: "Cloud Offensive & Runtime",
+                    desc: "Open-source AWS exploitation framework by Rhino Security Labs for authorized cloud red teaming.",
+                    url: "https://github.com/RhinoSecurityLabs/pacu",
+                    github: "https://github.com/RhinoSecurityLabs/pacu",
+                    tags: ["aws", "red-team", "python", "cloud"]
+                },
+                {
+                    name: "Trivy",
+                    subcategory: "Container & IaC Scanning",
+                    desc: "All-in-one scanner for container images, filesystems, Git repos, SBOMs, and IaC vulnerabilities.",
+                    url: "https://trivy.dev/",
+                    github: "https://github.com/aquasecurity/trivy",
+                    tags: ["containers", "sbom", "iac", "go"]
+                },
+                {
+                    name: "Checkov",
+                    subcategory: "Container & IaC Scanning",
+                    desc: "Static analysis tool for Terraform, CloudFormation, Kubernetes, Dockerfile, and Helm misconfigurations.",
+                    url: "https://www.checkov.io/",
+                    github: "https://github.com/bridgecrewio/checkov",
+                    tags: ["iac", "terraform", "python", "sast"]
+                },
+                {
+                    name: "Kubescape",
+                    subcategory: "Kubernetes Security",
+                    desc: "Open-source Kubernetes security platform for risk analysis, compliance checks, and RBAC visualization.",
+                    url: "https://kubescape.io/",
+                    github: "https://github.com/kubescape/kubescape",
+                    tags: ["kubernetes", "k8s", "compliance", "go"]
+                },
+                {
+                    name: "kube-bench",
+                    subcategory: "Kubernetes Security",
+                    desc: "Checks whether Kubernetes is deployed securely against the CIS Kubernetes Benchmark.",
+                    url: "https://github.com/aquasecurity/kube-bench",
+                    github: "https://github.com/aquasecurity/kube-bench",
+                    tags: ["kubernetes", "cis", "benchmark", "go"]
+                },
+                {
+                    name: "Falco",
+                    subcategory: "Cloud Offensive & Runtime",
+                    desc: "CNCF cloud-native runtime security engine detecting anomalous container and syscall activity.",
+                    url: "https://falco.org/",
+                    github: "https://github.com/falcosecurity/falco",
+                    tags: ["runtime", "ebpf", "kubernetes", "cncf"]
+                }
+            ]
+        },
+
+        {
+            id: "windows-ad",
+            code: "WIN",
+            name: "Windows & Active Directory",
+            discipline: "Offensive",
+            desc: "Map Active Directory attack paths, abuse Kerberos/ADCS, and assess Windows hosts.",
+            tools: [
+                {
+                    name: "BloodHound",
+                    subcategory: "AD Enumeration & Attack Paths",
+                    desc: "Graph-based tool revealing hidden privilege escalation and attack paths in Active Directory and Entra ID.",
+                    url: "https://bloodhound.specterops.io/",
+                    github: "https://github.com/SpecterOps/BloodHound",
+                    tags: ["ad", "graph", "entra", "specterops"]
+                },
+                {
+                    name: "SharpHound",
+                    subcategory: "AD Enumeration & Attack Paths",
+                    desc: "Official C# data collector for gathering Active Directory relationships into BloodHound.",
+                    url: "https://github.com/SpecterOps/SharpHound",
+                    github: "https://github.com/SpecterOps/SharpHound",
+                    tags: ["ad", "csharp", "collector", "bloodhound"]
+                },
+                {
+                    name: "Impacket",
+                    subcategory: "Protocol & Kerberos Toolkits",
+                    desc: "Collection of Python classes and example scripts for working with SMB, Kerberos, LDAP, and MSRPC.",
+                    url: "https://github.com/fortra/impacket",
+                    github: "https://github.com/fortra/impacket",
+                    tags: ["smb", "kerberos", "ldap", "python"]
+                },
+                {
+                    name: "NetExec",
+                    subcategory: "Protocol & Kerberos Toolkits",
+                    desc: "Actively maintained network service exploitation tool (CrackMapExec successor) for AD assessments.",
+                    url: "https://www.netexec.wiki/",
+                    github: "https://github.com/Pennyw0rth/NetExec",
+                    tags: ["ad", "smb", "winrm", "python"]
+                },
+                {
+                    name: "Certipy",
+                    subcategory: "Certificate & Post-Exploitation",
+                    desc: "Tool for enumerating and auditing Active Directory Certificate Services (ADCS) misconfigurations.",
+                    url: "https://github.com/ly4k/Certipy",
+                    github: "https://github.com/ly4k/Certipy",
+                    tags: ["adcs", "certificates", "kerberos", "python"]
+                },
+                {
+                    name: "Rubeus",
+                    subcategory: "Certificate & Post-Exploitation",
+                    desc: "C# toolset for raw Kerberos interaction, ticket inspection, delegation auditing, and abuses.",
+                    url: "https://github.com/GhostPack/Rubeus",
+                    github: "https://github.com/GhostPack/Rubeus",
+                    tags: ["kerberos", "csharp", "ghostpack", "ad"]
+                },
+                {
+                    name: "PEASS-ng",
+                    subcategory: "Privilege Escalation",
+                    desc: "Suite including WinPEAS and LinPEAS to identify local privilege escalation paths quickly.",
+                    url: "https://github.com/peass-ng/PEASS-ng",
+                    github: "https://github.com/peass-ng/PEASS-ng",
+                    tags: ["privesc", "winpeas", "windows", "audit"]
+                },
+                {
+                    name: "PowerSploit",
+                    subcategory: "Privilege Escalation",
+                    desc: "Classic archived PowerShell post-exploitation framework maintained for research and blue-team study.",
+                    url: "https://github.com/PowerShellMafia/PowerSploit",
+                    github: "https://github.com/PowerShellMafia/PowerSploit",
+                    tags: ["powershell", "reference", "archived"]
+                }
+            ]
+        },
+
+        {
+            id: "linux-privesc",
+            code: "LNX",
+            name: "Linux & Privilege Escalation",
+            discipline: "Offensive",
+            desc: "Enumerate Linux hosts, monitor processes without root, and reference native binaries.",
+            tools: [
+                {
+                    name: "LinPEAS",
+                    subcategory: "Enumeration & Auditing",
+                    desc: "Automated shell script searching Linux, Unix, and macOS hosts for privilege escalation vectors.",
+                    url: "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
+                    github: "https://github.com/peass-ng/PEASS-ng",
+                    tags: ["linux", "privesc", "enum", "shell"]
+                },
+                {
+                    name: "linux-exploit-suggester",
+                    subcategory: "Enumeration & Auditing",
+                    desc: "Kernel auditing script mapping installed Linux kernels and packages against known public CVEs.",
+                    url: "https://github.com/The-Z-Labs/linux-exploit-suggester",
+                    github: "https://github.com/The-Z-Labs/linux-exploit-suggester",
+                    tags: ["linux", "kernel", "cve", "shell"]
+                },
+                {
+                    name: "pspy",
+                    subcategory: "Process Monitoring",
+                    desc: "Monitor Linux processes, cron jobs, and command arguments in real time without root permissions.",
+                    url: "https://github.com/DominicBreuker/pspy",
+                    github: "https://github.com/DominicBreuker/pspy",
+                    tags: ["linux", "processes", "cron", "go"]
+                },
+                {
+                    name: "GTFOBins",
+                    subcategory: "Living-off-the-Land References",
+                    desc: "Curated list of Unix binaries that can bypass local security restrictions in misconfigured systems.",
+                    url: "https://gtfobins.org/",
+                    github: "https://github.com/GTFOBins/GTFOBins.github.io",
+                    tags: ["linux", "lolbins", "reference", "privesc"]
+                },
+                {
+                    name: "LOLBAS",
+                    subcategory: "Living-off-the-Land References",
+                    desc: "Living Off The Land Binaries, Scripts and Libraries documented for Windows offense and defense.",
+                    url: "https://lolbas-project.github.io/",
+                    github: "https://github.com/LOLBAS-Project/LOLBAS",
+                    tags: ["windows", "lolbins", "reference"]
+                },
+                {
+                    name: "Lynis",
+                    subcategory: "System Hardening",
+                    desc: "Open-source security auditing tool for Linux, macOS, and Unix compliance and hardening scans.",
+                    url: "https://cisofy.com/lynis/",
+                    github: "https://github.com/CISOfy/lynis",
+                    tags: ["linux", "hardening", "audit", "cis"]
+                }
+            ]
+        },
+
+        {
+            id: "exploitation-c2",
+            code: "C2",
+            name: "Exploitation & C2",
+            discipline: "Offensive",
+            desc: "Exploit frameworks, command-and-control platforms, adversary emulation, and exploit archives.",
+            tools: [
+                {
+                    name: "Metasploit Framework",
+                    subcategory: "Exploitation Frameworks",
+                    desc: "Widely used penetration testing framework with thousands of exploit, auxiliary, and post modules.",
+                    url: "https://www.metasploit.com/",
+                    github: "https://github.com/rapid7/metasploit-framework",
+                    tags: ["exploitation", "ruby", "rapid7", "oss"]
+                },
+                {
+                    name: "Sliver",
+                    subcategory: "Command & Control",
+                    desc: "Cross-platform adversary emulation and C2 framework by Bishop Fox supporting mTLS, DNS, and WireGuard.",
+                    url: "https://sliver.sh/",
+                    github: "https://github.com/BishopFox/sliver",
+                    tags: ["c2", "go", "red-team", "oss"]
+                },
+                {
+                    name: "Mythic",
+                    subcategory: "Command & Control",
+                    desc: "Collaborative, cross-platform post-exploitation and red-team C2 framework with pluggable agents.",
+                    url: "https://docs.mythic-c2.net/",
+                    github: "https://github.com/its-a-feature/Mythic",
+                    tags: ["c2", "docker", "collaborative", "oss"]
+                },
+                {
+                    name: "Havoc",
+                    subcategory: "Command & Control",
+                    desc: "Modern, malleable post-exploitation command and control framework with a graphical team client.",
+                    url: "https://github.com/HavocFramework/Havoc",
+                    github: "https://github.com/HavocFramework/Havoc",
+                    tags: ["c2", "red-team", "windows", "oss"]
+                },
+                {
+                    name: "MITRE Caldera",
+                    subcategory: "Adversary Emulation",
+                    desc: "Automated adversary emulation platform built on ATT&CK for continuous red and purple team testing.",
+                    url: "https://caldera.mitre.org/",
+                    github: "https://github.com/mitre/caldera",
+                    tags: ["emulation", "mitre", "purple-team", "python"]
+                },
+                {
+                    name: "Atomic Red Team",
+                    subcategory: "Adversary Emulation",
+                    desc: "Library of small, portable detection tests mapped directly to MITRE ATT&CK techniques.",
+                    url: "https://www.atomicredteam.io/",
+                    github: "https://github.com/redcanaryco/atomic-red-team",
+                    tags: ["emulation", "mitre", "detection", "purple-team"]
+                },
+                {
+                    name: "Exploit-DB",
+                    subcategory: "Exploit Databases",
+                    desc: "OffSec's public archive of verified exploits, shellcode, papers, and Google Hacking Database dorks.",
+                    url: "https://www.exploit-db.com/",
+                    github: "https://gitlab.com/exploit-database/exploitdb",
+                    tags: ["exploits", "cve", "searchsploit", "archive"]
+                }
+            ]
+        },
+
+        {
+            id: "cracking-crypto",
+            code: "#!",
+            name: "Cracking & Cryptography",
+            discipline: "Offensive",
+            desc: "Audit password strength, crack hashes, test TLS stacks, and transform encoded payloads.",
+            tools: [
+                {
+                    name: "Hashcat",
+                    subcategory: "Hash Cracking",
+                    desc: "Fastest CPU/GPU password recovery utility supporting hundreds of hashing and encryption modes.",
+                    url: "https://hashcat.net/hashcat/",
+                    github: "https://github.com/hashcat/hashcat",
+                    tags: ["gpu", "hashes", "cli", "oss"]
+                },
+                {
+                    name: "John the Ripper",
+                    subcategory: "Hash Cracking",
+                    desc: "Open-source password security auditing and recovery tool supporting custom rules and formats.",
+                    url: "https://www.openwall.com/john/",
+                    github: "https://github.com/openwall/john",
+                    tags: ["hashes", "cpu", "cli", "oss"]
+                },
+                {
+                    name: "THC-Hydra",
+                    subcategory: "Online Credential Testing",
+                    desc: "Parallelized network logon auditor supporting SSH, FTP, HTTP, RDP, SMB, and dozens of protocols.",
+                    url: "https://github.com/vanhauser-thc/thc-hydra",
+                    github: "https://github.com/vanhauser-thc/thc-hydra",
+                    tags: ["bruteforce", "network", "cli", "oss"]
+                },
+                {
+                    name: "SecLists",
+                    subcategory: "Wordlists & Rules",
+                    desc: "Essential collection of wordlists for usernames, passwords, URLs, fuzzing payloads, and web shells.",
+                    url: "https://github.com/danielmiessler/SecLists",
+                    github: "https://github.com/danielmiessler/SecLists",
+                    tags: ["wordlists", "fuzzing", "passwords"]
+                },
+                {
+                    name: "CyberChef",
+                    subcategory: "Crypto & TLS Analysis",
+                    desc: "Browser-based cyber Swiss army knife for encoding, decoding, hashing, regex, and data carving.",
+                    url: "https://gchq.github.io/CyberChef/",
+                    github: "https://github.com/gchq/CyberChef",
+                    tags: ["encoding", "crypto", "browser", "gchq"]
+                },
+                {
+                    name: "testssl.sh",
+                    subcategory: "Crypto & TLS Analysis",
+                    desc: "Command-line tool checking TLS/SSL services for weak ciphers, protocols, and known crypto flaws.",
+                    url: "https://testssl.sh/",
+                    github: "https://github.com/testssl/testssl.sh",
+                    tags: ["tls", "ssl", "cli", "audit"]
+                },
+                {
+                    name: "badkeys",
+                    subcategory: "Crypto & TLS Analysis",
+                    desc: "Scanner that detects known-compromised, weak, or factorable RSA, ECDSA, and SSH public keys.",
+                    url: "https://badkeys.info/",
+                    github: "https://github.com/badkeys/badkeys",
+                    tags: ["rsa", "ssh", "keys", "audit"]
+                }
+            ]
+        },
+
+        {
+            id: "mobile-wireless",
+            code: "RF",
+            name: "Mobile & Wireless",
+            discipline: "Offensive",
+            desc: "Audit Android/iOS apps, instrument runtimes, and inspect Wi-Fi, Bluetooth, and RF signals.",
+            tools: [
+                {
+                    name: "MobSF",
+                    subcategory: "Mobile App Analysis",
+                    desc: "Automated mobile security framework for static and dynamic analysis of Android, iOS, and Windows apps.",
+                    url: "https://mobsf.github.io/docs/",
+                    github: "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+                    tags: ["android", "ios", "sast", "dast"]
+                },
+                {
+                    name: "jadx",
+                    subcategory: "Mobile App Analysis",
+                    desc: "Dex-to-Java decompiler with GUI and CLI for inspecting Android APK source code and manifests.",
+                    url: "https://github.com/skylot/jadx",
+                    github: "https://github.com/skylot/jadx",
+                    tags: ["android", "decompiler", "java", "gui"]
+                },
+                {
+                    name: "Apktool",
+                    subcategory: "Mobile App Analysis",
+                    desc: "Reverse engineering utility for decoding, inspecting, and rebuilding Android APK resources and smali.",
+                    url: "https://apktool.org/",
+                    github: "https://github.com/iBotPeaches/Apktool",
+                    tags: ["android", "apk", "smali", "cli"]
+                },
+                {
+                    name: "Frida",
+                    subcategory: "Dynamic Instrumentation",
+                    desc: "Dynamic instrumentation toolkit for hooking and tracing apps on Android, iOS, Windows, macOS, and Linux.",
+                    url: "https://frida.re/",
+                    github: "https://github.com/frida/frida",
+                    tags: ["hooking", "mobile", "js", "python"]
+                },
+                {
+                    name: "Aircrack-ng",
+                    subcategory: "Wi-Fi & Bluetooth Auditing",
+                    desc: "Complete suite for Wi-Fi network monitoring, packet capture, replay testing, and key auditing.",
+                    url: "https://github.com/aircrack-ng/aircrack-ng",
+                    github: "https://github.com/aircrack-ng/aircrack-ng",
+                    tags: ["wifi", "wpa", "cli", "oss"]
+                },
+                {
+                    name: "Kismet",
+                    subcategory: "Wi-Fi & Bluetooth Auditing",
+                    desc: "Passive wireless detector, sniffer, and IDS supporting Wi-Fi, Bluetooth, Zigbee, and SDR sources.",
+                    url: "https://www.kismetwireless.net/",
+                    github: "https://github.com/kismetwireless/kismet",
+                    tags: ["wifi", "ble", "ids", "wireless"]
+                },
+                {
+                    name: "GNU Radio",
+                    subcategory: "SDR & Hardware",
+                    desc: "Free software development toolkit providing signal processing blocks for software-defined radios.",
+                    url: "https://www.gnuradio.org/",
+                    github: "https://github.com/gnuradio/gnuradio",
+                    tags: ["sdr", "rf", "dsp", "oss"]
+                },
+                {
+                    name: "Flipper Zero",
+                    subcategory: "SDR & Hardware",
+                    desc: "Portable multi-tool hardware platform for authorized Sub-GHz, RFID, NFC, IR, and GPIO research.",
+                    url: "https://flipper.net/",
+                    github: "https://github.com/flipperdevices/flipperzero-firmware",
+                    tags: ["hardware", "rfid", "nfc", "subghz"]
+                }
+            ]
+        },
+
+        /* -------------------------------------------------------------
+         * DEFENSIVE
+         * ------------------------------------------------------------- */
+        {
+            id: "forensics",
+            code: "DF",
+            name: "Digital Forensics",
+            discipline: "Defensive",
+            desc: "Acquire and analyze memory dumps, disk images, Windows artifacts, and forensic timelines.",
+            tools: [
+                {
+                    name: "Volatility 3",
+                    subcategory: "Memory Forensics",
+                    desc: "Industry-standard open-source framework for extracting digital artifacts from volatile RAM captures.",
+                    url: "https://volatilityfoundation.org/",
+                    github: "https://github.com/volatilityfoundation/volatility3",
+                    tags: ["memory", "dfir", "python", "oss"]
+                },
+                {
+                    name: "Autopsy",
+                    subcategory: "Disk & Filesystem Analysis",
+                    desc: "Graphical digital forensics platform built on The Sleuth Kit for investigating disk images and phones.",
+                    url: "https://www.autopsy.com/",
+                    github: "https://github.com/sleuthkit/autopsy",
+                    tags: ["disk", "gui", "dfir", "oss"]
+                },
+                {
+                    name: "The Sleuth Kit",
+                    subcategory: "Disk & Filesystem Analysis",
+                    desc: "Command-line forensic library and utilities for analyzing NTFS, FAT, ext, and APFS disk images.",
+                    url: "https://www.sleuthkit.org/",
+                    github: "https://github.com/sleuthkit/sleuthkit",
+                    tags: ["disk", "filesystem", "cli", "oss"]
+                },
+                {
+                    name: "Eric Zimmerman's Tools",
+                    subcategory: "Windows Artifact Analysis",
+                    desc: "Essential suite of fast Windows DFIR parsers including AmcacheParser, EvtxECmd, and Registry Explorer.",
+                    url: "https://ericzimmerman.github.io/",
+                    github: "https://github.com/EricZimmerman",
+                    tags: ["windows", "evtx", "registry", "dfir"]
+                },
+                {
+                    name: "Chainsaw",
+                    subcategory: "Windows Artifact Analysis",
+                    desc: "Rapid Rust triage tool for searching Windows EVTX logs and MFT files with Sigma rules.",
+                    url: "https://github.com/WithSecureLabs/chainsaw",
+                    github: "https://github.com/WithSecureLabs/chainsaw",
+                    tags: ["windows", "evtx", "sigma", "rust"]
+                },
+                {
+                    name: "Hayabusa",
+                    subcategory: "Windows Artifact Analysis",
+                    desc: "Sigma-based threat hunting and fast forensics timeline generator for Windows event logs.",
+                    url: "https://github.com/Yamato-Security/hayabusa",
+                    github: "https://github.com/Yamato-Security/hayabusa",
+                    tags: ["windows", "sigma", "timeline", "rust"]
+                },
+                {
+                    name: "Velociraptor",
+                    subcategory: "Live Triage & Timelines",
+                    desc: "Endpoint visibility, DFIR collection, and threat hunting platform powered by VQL queries.",
+                    url: "https://docs.velociraptor.app/",
+                    github: "https://github.com/Velocidex/velociraptor",
+                    tags: ["triage", "edr", "hunting", "vql"]
+                },
+                {
+                    name: "Plaso",
+                    subcategory: "Live Triage & Timelines",
+                    desc: "Super-timeline engine (log2timeline) extracting timestamped forensic events across dozens of formats.",
+                    url: "https://plaso.readthedocs.io/",
+                    github: "https://github.com/log2timeline/plaso",
+                    tags: ["timeline", "python", "dfir", "oss"]
+                }
+            ]
+        },
+
+        {
+            id: "incident-response",
+            code: "IR",
+            name: "Incident Response & SIEM",
+            discipline: "Defensive",
+            desc: "Detect intrusions, manage cases, write portable rules, and gather endpoint telemetry.",
+            tools: [
+                {
+                    name: "Wazuh",
+                    subcategory: "SIEM & XDR Platforms",
+                    desc: "Unified open-source XDR and SIEM platform covering log analysis, FIM, vulnerability checks, and EDR.",
+                    url: "https://wazuh.com/",
+                    github: "https://github.com/wazuh/wazuh",
+                    tags: ["siem", "xdr", "fim", "oss"]
+                },
+                {
+                    name: "Security Onion",
+                    subcategory: "SIEM & XDR Platforms",
+                    desc: "Free Linux distribution integrating Suricata, Zeek, Elasticsearch, and Kibana for SOC operations.",
+                    url: "https://securityonionsolutions.com/",
+                    github: "https://github.com/Security-Onion-Solutions/securityonion",
+                    tags: ["nsm", "soc", "siem", "oss"]
+                },
+                {
+                    name: "Graylog",
+                    subcategory: "SIEM & XDR Platforms",
+                    desc: "Centralized log management and search platform for security monitoring and incident correlation.",
+                    url: "https://graylog.org/",
+                    github: "https://github.com/Graylog2/graylog2-server",
+                    tags: ["logs", "siem", "search", "soc"]
+                },
+                {
+                    name: "DFIR-IRIS",
+                    subcategory: "Case Management",
+                    desc: "Collaborative incident response platform for tracking IOCs, timelines, assets, and investigation notes.",
+                    url: "https://www.dfir-iris.org/",
+                    github: "https://github.com/dfir-iris/iris-web",
+                    tags: ["cases", "dfir", "collaboration", "oss"]
+                },
+                {
+                    name: "TheHive",
+                    subcategory: "Case Management",
+                    desc: "Scalable security incident response and alert management platform built for SOC teams.",
+                    url: "https://strangebee.com/thehive/",
+                    github: "https://github.com/TheHive-Project/TheHive",
+                    tags: ["soar", "cases", "soc", "alerts"]
+                },
+                {
+                    name: "Sigma Rules",
+                    subcategory: "Detection Engineering",
+                    desc: "Generic, vendor-agnostic YAML signature format for describing log-based threat detections.",
+                    url: "https://sigmahq.io/",
+                    github: "https://github.com/SigmaHQ/sigma",
+                    tags: ["detection", "yaml", "siem", "rules"]
+                },
+                {
+                    name: "osquery",
+                    subcategory: "Endpoint Telemetry",
+                    desc: "SQL-powered operating system instrumentation framework for querying endpoint state across fleets.",
+                    url: "https://osquery.io/",
+                    github: "https://github.com/osquery/osquery",
+                    tags: ["sql", "edr", "fleet", "telemetry"]
+                },
+                {
+                    name: "Sysmon",
+                    subcategory: "Endpoint Telemetry",
+                    desc: "Microsoft Sysinternals service logging detailed process, network, and registry events on Windows.",
+                    url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
+                    tags: ["windows", "telemetry", "microsoft", "logs"]
+                }
+            ]
+        },
+
+        {
+            id: "malware-analysis",
+            code: "MAL",
+            name: "Malware Analysis",
+            discipline: "Defensive",
+            desc: "Classify binaries, extract obfuscated strings, detonate safely in sandboxes, and inspect IOCs.",
+            tools: [
+                {
+                    name: "YARA",
+                    subcategory: "Static & Pattern Matching",
+                    desc: "Rule-based pattern matching tool used by malware researchers to identify and classify samples.",
+                    url: "https://virustotal.github.io/yara/",
+                    github: "https://github.com/VirusTotal/yara",
+                    tags: ["rules", "signatures", "malware", "oss"]
+                },
+                {
+                    name: "capa",
+                    subcategory: "Static & Pattern Matching",
+                    desc: "FLARE tool that automatically identifies attacker capabilities inside PE, ELF, and .NET binaries.",
+                    url: "https://github.com/mandiant/capa",
+                    github: "https://github.com/mandiant/capa",
+                    tags: ["static", "mbc", "mandiant", "python"]
+                },
+                {
+                    name: "FLOSS",
+                    subcategory: "Binary Extraction",
+                    desc: "FLARE Obfuscated String Solver that extracts stack, tight, and decoded strings from malware.",
+                    url: "https://github.com/mandiant/flare-floss",
+                    github: "https://github.com/mandiant/flare-floss",
+                    tags: ["strings", "static", "mandiant", "malware"]
+                },
+                {
+                    name: "CAPE Sandbox",
+                    subcategory: "Sandboxes & Dynamic Analysis",
+                    desc: "Open-source automated malware sandbox for detonation, payload unpacking, and config extraction.",
+                    url: "https://capev2.readthedocs.io/",
+                    github: "https://github.com/kevoreilly/CAPEv2",
+                    tags: ["sandbox", "dynamic", "python", "oss"]
+                },
+                {
+                    name: "ANY.RUN",
+                    subcategory: "Sandboxes & Dynamic Analysis",
+                    desc: "Interactive online malware analysis sandbox letting analysts interact with detonating samples.",
+                    url: "https://any.run/",
+                    tags: ["sandbox", "interactive", "cloud"]
+                },
+                {
+                    name: "Hybrid Analysis",
+                    subcategory: "Sandboxes & Dynamic Analysis",
+                    desc: "Free automated malware analysis service powered by Falcon Sandbox returning detailed behavior reports.",
+                    url: "https://www.hybrid-analysis.com/",
+                    tags: ["sandbox", "reports", "free"]
+                },
+                {
+                    name: "MalwareBazaar",
+                    subcategory: "Threat & Sample Repositories",
+                    desc: "abuse.ch community repository for sharing, tagging, and downloading malware samples for research.",
+                    url: "https://bazaar.abuse.ch/",
+                    tags: ["samples", "abuse-ch", "ioc", "free"]
+                },
+                {
+                    name: "VirusTotal",
+                    subcategory: "Threat & Sample Repositories",
+                    desc: "Multi-engine file, URL, domain, and IP scanning service aggregating verdicts and behavioral telemetry.",
+                    url: "https://www.virustotal.com/",
+                    tags: ["multiscanner", "ioc", "hashes"]
+                }
+            ]
+        },
+
+        {
+            id: "reverse-engineering",
+            code: "RE",
+            name: "Reverse Engineering",
+            discipline: "Defensive",
+            desc: "Disassemble, decompile, debug, and dissect native binaries and firmware.",
+            tools: [
+                {
+                    name: "Ghidra",
+                    subcategory: "Disassemblers & Decompilers",
+                    desc: "NSA's free, open-source software reverse engineering suite featuring a capable multi-arch decompiler.",
+                    url: "https://github.com/NationalSecurityAgency/ghidra",
+                    github: "https://github.com/NationalSecurityAgency/ghidra",
+                    tags: ["decompiler", "nsa", "java", "oss"]
+                },
+                {
+                    name: "Radare2",
+                    subcategory: "Disassemblers & Decompilers",
+                    desc: "Portable, scriptable command-line reverse engineering framework for disassembling and binary patching.",
+                    url: "https://rada.re/",
+                    github: "https://github.com/radareorg/radare2",
+                    tags: ["disassembler", "cli", "c", "oss"]
+                },
+                {
+                    name: "Cutter",
+                    subcategory: "Disassemblers & Decompilers",
+                    desc: "Free, open-source GUI reverse engineering platform powered by Rizin with integrated decompiler support.",
+                    url: "https://cutter.re/",
+                    github: "https://github.com/rizinorg/cutter",
+                    tags: ["gui", "rizin", "decompiler", "oss"]
+                },
+                {
+                    name: "Binary Ninja",
+                    subcategory: "Disassemblers & Decompilers",
+                    desc: "Interactive disassembler and decompiler with clean IL views, scripting API, and a free edition.",
+                    url: "https://binary.ninja/",
+                    tags: ["decompiler", "gui", "il"]
+                },
+                {
+                    name: "IDA Free",
+                    subcategory: "Disassemblers & Decompilers",
+                    desc: "Freeware edition of Hex-Rays' interactive disassembler and cloud-assisted x86/x64 decompiler.",
+                    url: "https://hex-rays.com/ida-free",
+                    tags: ["disassembler", "hex-rays", "free"]
+                },
+                {
+                    name: "x64dbg",
+                    subcategory: "Debuggers",
+                    desc: "Open-source x64/x32 user-mode debugger for Windows designed for malware analysis and reversing.",
+                    url: "https://x64dbg.com/",
+                    github: "https://github.com/x64dbg/x64dbg",
+                    tags: ["debugger", "windows", "oss"]
+                },
+                {
+                    name: "GDB",
+                    subcategory: "Debuggers",
+                    desc: "GNU Project debugger for inspecting C, C++, Rust, and compiled Linux/Unix binaries at runtime.",
+                    url: "https://www.sourceware.org/gdb/",
+                    tags: ["debugger", "linux", "cli", "gnu"]
+                },
+                {
+                    name: "ImHex",
+                    subcategory: "Hex & Binary Editors",
+                    desc: "Modern hex editor for reverse engineers with a custom pattern language, disassembler, and data inspector.",
+                    url: "https://imhex.werwolv.net/",
+                    github: "https://github.com/WerWolv/ImHex",
+                    tags: ["hex", "patterns", "gui", "oss"]
+                },
+                {
+                    name: "Detect It Easy",
+                    subcategory: "Packer & File Analysis",
+                    desc: "Cross-platform utility for identifying file types, compilers, packers, and protectors in binaries.",
+                    url: "https://github.com/horsicq/Detect-It-Easy",
+                    github: "https://github.com/horsicq/Detect-It-Easy",
+                    tags: ["packers", "signatures", "triage", "oss"]
+                }
+            ]
+        },
+
+        {
+            id: "ids-ips",
+            code: "IDS",
+            name: "IDS/IPS & Network Defense",
+            discipline: "Defensive",
+            desc: "Inspect packets, block malicious peers collaboratively, and deploy open-source firewalls.",
+            tools: [
+                {
+                    name: "Suricata",
+                    subcategory: "Intrusion Detection & Prevention",
+                    desc: "High-performance multi-threaded IDS, IPS, and network security monitoring engine.",
+                    url: "https://docs.suricata.io/",
+                    github: "https://github.com/OISF/suricata",
+                    tags: ["ids", "ips", "nsm", "oss"]
+                },
+                {
+                    name: "Snort",
+                    subcategory: "Intrusion Detection & Prevention",
+                    desc: "Widely deployed open-source intrusion detection and prevention system maintained by Cisco Talos.",
+                    url: "https://www.snort.org/",
+                    github: "https://github.com/snort3/snort3",
+                    tags: ["ids", "ips", "rules", "oss"]
+                },
+                {
+                    name: "Zeek",
+                    subcategory: "Network Security Monitoring",
+                    desc: "Powerful network analysis framework producing structured protocol logs for threat hunting.",
+                    url: "https://zeek.org/",
+                    github: "https://github.com/zeek/zeek",
+                    tags: ["nsm", "logs", "protocols", "oss"]
+                },
+                {
+                    name: "CrowdSec",
+                    subcategory: "Firewalls & Collaborative Blocking",
+                    desc: "Modern open-source behavioral IDS/IPS that shares verified attacker IPs across its community.",
+                    url: "https://www.crowdsec.net/",
+                    github: "https://github.com/crowdsecurity/crowdsec",
+                    tags: ["ips", "waf", "threat-sharing", "go"]
+                },
+                {
+                    name: "OPNsense",
+                    subcategory: "Firewalls & Collaborative Blocking",
+                    desc: "Open-source FreeBSD-based firewall and routing platform with IDS/IPS, VPN, and web UI.",
+                    url: "https://opnsense.org/",
+                    github: "https://github.com/opnsense/core",
+                    tags: ["firewall", "freebsd", "router", "oss"]
+                },
+                {
+                    name: "pfSense",
+                    subcategory: "Firewalls & Collaborative Blocking",
+                    desc: "Mature open-source network firewall and router distribution built on FreeBSD PF.",
+                    url: "https://www.pfsense.org/",
+                    github: "https://github.com/pfsense/pfsense",
+                    tags: ["firewall", "freebsd", "vpn", "oss"]
+                },
+                {
+                    name: "Arkime",
+                    subcategory: "Packet Capture Platforms",
+                    desc: "Large-scale, open-source indexed full packet capture and session search system.",
+                    url: "https://arkime.com/",
+                    github: "https://github.com/arkime/arkime",
+                    tags: ["pcap", "search", "nsm", "oss"]
+                }
+            ]
+        },
+
+        {
+            id: "honeypots",
+            code: "HP",
+            name: "Honeypots & Deception",
+            discipline: "Defensive",
+            desc: "Deploy decoys, tripwires, and canary tokens to catch attackers early.",
+            tools: [
+                {
+                    name: "Cowrie",
+                    subcategory: "SSH & Telnet Honeypots",
+                    desc: "Medium-to-high interaction SSH and Telnet honeypot logging brute-force attempts and shell sessions.",
+                    url: "https://github.com/cowrie/cowrie",
+                    github: "https://github.com/cowrie/cowrie",
+                    tags: ["ssh", "telnet", "honeypot", "python"]
+                },
+                {
+                    name: "Endlessh",
+                    subcategory: "SSH & Telnet Honeypots",
+                    desc: "Tiny SSH tarpit that traps scanners indefinitely by slowly sending random SSH banners.",
+                    url: "https://github.com/skeeto/endlessh",
+                    github: "https://github.com/skeeto/endlessh",
+                    tags: ["ssh", "tarpit", "c", "oss"]
+                },
+                {
+                    name: "T-Pot",
+                    subcategory: "Multi-Protocol Platforms",
+                    desc: "All-in-one Dockerized honeypot platform by Deutsche Telekom bundling 20+ decoys and dashboards.",
+                    url: "https://github.com/telekom-security/tpotce",
+                    github: "https://github.com/telekom-security/tpotce",
+                    tags: ["honeypot", "docker", "elk", "platform"]
+                },
+                {
+                    name: "Dionaea",
+                    subcategory: "Multi-Protocol Platforms",
+                    desc: "Low-interaction honeypot designed to capture malware payloads exploiting SMB, HTTP, and FTP.",
+                    url: "https://github.com/DinoTools/dionaea",
+                    github: "https://github.com/DinoTools/dionaea",
+                    tags: ["honeypot", "malware", "smb", "oss"]
+                },
+                {
+                    name: "Canarytokens",
+                    subcategory: "Canary Tokens & Tripwires",
+                    desc: "Thinkst's free tripwire generator creating alert tokens for URLs, DNS, documents, and AWS keys.",
+                    url: "https://canarytokens.org/",
+                    github: "https://github.com/thinkst/canarytokens",
+                    tags: ["deception", "tripwire", "alerts", "free"]
+                },
+                {
+                    name: "OpenCanary",
+                    subcategory: "Canary Tokens & Tripwires",
+                    desc: "Modular Python daemon running multi-protocol decoy services that alert on internal lateral movement.",
+                    url: "https://github.com/thinkst/opencanary",
+                    github: "https://github.com/thinkst/opencanary",
+                    tags: ["deception", "honeypot", "python", "thinkst"]
+                }
+            ]
+        },
+
+        {
+            id: "opsec-privacy",
+            code: "OPS",
+            name: "OPSEC & Privacy",
+            discipline: "Defensive",
+            desc: "Protect anonymity, communications, credentials, disks, and browsing fingerprints.",
+            tools: [
+                {
+                    name: "Tor Project",
+                    subcategory: "Anonymous Networking & VPN",
+                    desc: "Onion routing network and hardened Tor Browser defending against tracking and surveillance.",
+                    url: "https://www.torproject.org/",
+                    tags: ["tor", "anonymity", "browser", "oss"]
+                },
+                {
+                    name: "Mullvad VPN",
+                    subcategory: "Anonymous Networking & VPN",
+                    desc: "Privacy-first VPN requiring no email or personal details, built on WireGuard and audited apps.",
+                    url: "https://mullvad.net/",
+                    github: "https://github.com/mullvad/mullvadvpn-app",
+                    tags: ["vpn", "wireguard", "privacy"]
+                },
+                {
+                    name: "Signal",
+                    subcategory: "Encrypted Messaging",
+                    desc: "Open-source end-to-end encrypted messaging, voice, and video app with minimal metadata retention.",
+                    url: "https://signal.org/",
+                    github: "https://github.com/signalapp",
+                    tags: ["e2ee", "chat", "privacy", "oss"]
+                },
+                {
+                    name: "KeePassXC",
+                    subcategory: "Password & Disk Encryption",
+                    desc: "Cross-platform offline password manager storing credentials locally inside AES-256 encrypted databases.",
+                    url: "https://keepassxc.org/",
+                    github: "https://github.com/keepassxreboot/keepassxc",
+                    tags: ["passwords", "offline", "aes", "oss"]
+                },
+                {
+                    name: "Bitwarden",
+                    subcategory: "Password & Disk Encryption",
+                    desc: "Audited, open-source, self-hostable password manager with zero-knowledge end-to-end encryption.",
+                    url: "https://bitwarden.com/",
+                    github: "https://github.com/bitwarden/clients",
+                    tags: ["passwords", "sync", "oss", "self-host"]
+                },
+                {
+                    name: "VeraCrypt",
+                    subcategory: "Password & Disk Encryption",
+                    desc: "Free open-source disk encryption software supporting encrypted containers and full-system partitions.",
+                    url: "https://veracrypt.io/",
+                    github: "https://github.com/veracrypt/VeraCrypt",
+                    tags: ["encryption", "disk", "oss"]
+                },
+                {
+                    name: "Mullvad Browser",
+                    subcategory: "Hardened Browsers & OS",
+                    desc: "Anti-fingerprinting desktop browser built by the Tor Project and Mullvad for use without Tor.",
+                    url: "https://mullvad.net/en/browser",
+                    tags: ["browser", "privacy", "fingerprint", "oss"]
+                },
+                {
+                    name: "Tails",
+                    subcategory: "Hardened Browsers & OS",
+                    desc: "Amnesic live operating system booted from USB that routes all traffic through the Tor network.",
+                    url: "https://tails.net/",
+                    tags: ["os", "live", "tor", "privacy"]
+                },
+                {
+                    name: "Qubes OS",
+                    subcategory: "Hardened Browsers & OS",
+                    desc: "Security-focused desktop OS isolating tasks inside compartmentalized Xen virtual machines.",
+                    url: "https://www.qubes-os.org/",
+                    github: "https://github.com/QubesOS",
+                    tags: ["os", "isolation", "xen", "oss"]
+                }
+            ]
+        },
+
+        /* -------------------------------------------------------------
+         * INTEL & RECON
+         * ------------------------------------------------------------- */
+        {
+            id: "recon",
+            code: "RCN",
+            name: "Reconnaissance & ASM",
+            discipline: "Intel & Recon",
+            desc: "Discover subdomains, probe live HTTP services, crawl endpoints, and snapshot attack surfaces.",
+            tools: [
+                {
+                    name: "Amass",
+                    subcategory: "Subdomain Enumeration",
+                    desc: "OWASP in-depth attack surface mapping and external asset discovery engine.",
+                    url: "https://github.com/owasp-amass/amass",
+                    github: "https://github.com/owasp-amass/amass",
+                    tags: ["asm", "subdomains", "owasp", "go"]
+                },
+                {
+                    name: "Subfinder",
+                    subcategory: "Subdomain Enumeration",
+                    desc: "Fast passive subdomain enumeration tool querying dozens of public certificate and DNS sources.",
+                    url: "https://docs.projectdiscovery.io/tools/subfinder/overview",
+                    github: "https://github.com/projectdiscovery/subfinder",
+                    tags: ["subdomains", "passive", "go", "cli"]
+                },
+                {
+                    name: "Assetfinder",
+                    subcategory: "Subdomain Enumeration",
+                    desc: "Minimal CLI tool for quickly finding domains and subdomains related to a target organization.",
+                    url: "https://github.com/tomnomnom/assetfinder",
+                    github: "https://github.com/tomnomnom/assetfinder",
+                    tags: ["subdomains", "go", "cli", "recon"]
+                },
+                {
+                    name: "httpx",
+                    subcategory: "HTTP Probing & Crawling",
+                    desc: "Fast multi-purpose HTTP toolkit probing live hosts, titles, tech stacks, headers, and status codes.",
+                    url: "https://docs.projectdiscovery.io/tools/httpx/overview",
+                    github: "https://github.com/projectdiscovery/httpx",
+                    tags: ["http", "probing", "go", "cli"]
+                },
+                {
+                    name: "Katana",
+                    subcategory: "HTTP Probing & Crawling",
+                    desc: "Next-generation standard and headless web crawler for extracting endpoints and JavaScript routes.",
+                    url: "https://docs.projectdiscovery.io/tools/katana/overview",
+                    github: "https://github.com/projectdiscovery/katana",
+                    tags: ["crawler", "js", "go", "cli"]
+                },
+                {
+                    name: "dnsx",
+                    subcategory: "DNS & Certificate Discovery",
+                    desc: "High-speed DNS toolkit for bulk resolution, wildcard filtering, and DNS record probing.",
+                    url: "https://docs.projectdiscovery.io/tools/dnsx/overview",
+                    github: "https://github.com/projectdiscovery/dnsx",
+                    tags: ["dns", "resolver", "go", "cli"]
+                },
+                {
+                    name: "crt.sh",
+                    subcategory: "DNS & Certificate Discovery",
+                    desc: "Free Certificate Transparency log search engine by Sectigo for discovering issued subdomains.",
+                    url: "https://crt.sh/",
+                    tags: ["ct-logs", "tls", "subdomains", "web"]
+                },
+                {
+                    name: "GoWitness",
+                    subcategory: "Visual Recon",
+                    desc: "Web screenshot utility using headless Chrome to visually catalog large lists of discovered hosts.",
+                    url: "https://github.com/sensepost/gowitness",
+                    github: "https://github.com/sensepost/gowitness",
+                    tags: ["screenshots", "go", "visual", "recon"]
+                }
+            ]
+        },
+
+        {
+            id: "osint",
+            code: "OSI",
+            name: "OSINT",
+            discipline: "Intel & Recon",
+            desc: "Gather open-source intelligence across exposed devices, accounts, domains, and files.",
+            tools: [
+                {
+                    name: "Shodan",
+                    subcategory: "Internet Search Engines",
+                    desc: "Search engine for internet-connected devices, banners, certificates, and exposed services.",
+                    url: "https://www.shodan.io/",
+                    tags: ["search", "iot", "exposure", "web"]
+                },
+                {
+                    name: "Censys",
+                    subcategory: "Internet Search Engines",
+                    desc: "Internet asset discovery and host/certificate search platform for external exposure analysis.",
+                    url: "https://censys.com/",
+                    tags: ["search", "certificates", "asm", "web"]
+                },
+                {
+                    name: "Maltego",
+                    subcategory: "Graph & Automated Recon",
+                    desc: "Link-analysis and graph visualization platform connecting domains, people, IPs, and entities.",
+                    url: "https://www.maltego.com/",
+                    tags: ["graph", "transforms", "gui", "osint"]
+                },
+                {
+                    name: "SpiderFoot",
+                    subcategory: "Graph & Automated Recon",
+                    desc: "Automated OSINT framework integrating 200+ modules for querying IPs, domains, emails, and names.",
+                    url: "https://github.com/smicallef/spiderfoot",
+                    github: "https://github.com/smicallef/spiderfoot",
+                    tags: ["automation", "python", "osint", "oss"]
+                },
+                {
+                    name: "theHarvester",
+                    subcategory: "Email & Metadata Intelligence",
+                    desc: "Early-stage recon tool harvesting emails, subdomains, hosts, and employee names from public sources.",
+                    url: "https://github.com/laramies/theHarvester",
+                    github: "https://github.com/laramies/theHarvester",
+                    tags: ["emails", "subdomains", "python", "cli"]
+                },
+                {
+                    name: "Sherlock",
+                    subcategory: "Username & Account Discovery",
+                    desc: "Hunt down social media accounts by username across hundreds of public websites from the CLI.",
+                    url: "https://github.com/sherlock-project/sherlock",
+                    github: "https://github.com/sherlock-project/sherlock",
+                    tags: ["username", "social", "python", "cli"]
+                },
+                {
+                    name: "Maigret",
+                    subcategory: "Username & Account Discovery",
+                    desc: "Collects dossiers on a person by username across thousands of sites with HTML/PDF reporting.",
+                    url: "https://github.com/soxoj/maigret",
+                    github: "https://github.com/soxoj/maigret",
+                    tags: ["username", "dossier", "python", "cli"]
+                },
+                {
+                    name: "OSINT Framework",
+                    subcategory: "Graph & Automated Recon",
+                    desc: "Interactive tree directory categorizing hundreds of free OSINT tools and public data sources.",
+                    url: "https://osintframework.com/",
+                    github: "https://github.com/lockfale/OSINT-Framework",
+                    tags: ["directory", "mindmap", "web", "free"]
+                },
+                {
+                    name: "ExifTool",
+                    subcategory: "Email & Metadata Intelligence",
+                    desc: "Authoritative CLI utility for reading, writing, and stripping metadata across images, PDFs, and media.",
+                    url: "https://exiftool.org/",
+                    github: "https://github.com/exiftool/exiftool",
+                    tags: ["metadata", "exif", "cli", "oss"]
+                }
+            ]
+        },
+
+        {
+            id: "threat-intel",
+            code: "TI",
+            name: "Threat Intelligence",
+            discipline: "Intel & Recon",
+            desc: "Track adversary TTPs, share structured IOCs, monitor malware feeds, and prioritize CVEs.",
+            tools: [
+                {
+                    name: "MISP",
+                    subcategory: "TIP & Sharing Platforms",
+                    desc: "Open-source threat intelligence platform for gathering, sharing, and correlating structured IOCs.",
+                    url: "https://www.misp-project.org/",
+                    github: "https://github.com/MISP/MISP",
+                    tags: ["tip", "iocs", "sharing", "oss"]
+                },
+                {
+                    name: "OpenCTI",
+                    subcategory: "TIP & Sharing Platforms",
+                    desc: "Open-source cyber threat intelligence platform modeling relationships with the STIX 2.1 standard.",
+                    url: "https://filigran.io/",
+                    github: "https://github.com/OpenCTI-Platform/opencti",
+                    tags: ["tip", "stix", "graph", "oss"]
+                },
+                {
+                    name: "MITRE ATT&CK",
+                    subcategory: "Adversary Knowledge Bases",
+                    desc: "Globally accessible matrix of adversary tactics, techniques, and procedures based on real intrusions.",
+                    url: "https://attack.mitre.org/",
+                    github: "https://github.com/mitre-attack/attack-stix-data",
+                    tags: ["mitre", "ttps", "framework", "matrix"]
+                },
+                {
+                    name: "AlienVault OTX",
+                    subcategory: "IOC & Malware Feeds",
+                    desc: "Open Threat Exchange community sharing threat pulses, indicators, and emerging campaign intelligence.",
+                    url: "https://otx.alienvault.com/",
+                    tags: ["iocs", "pulses", "community", "free"]
+                },
+                {
+                    name: "URLhaus",
+                    subcategory: "IOC & Malware Feeds",
+                    desc: "abuse.ch project tracking and sharing malicious URLs actively used for malware distribution.",
+                    url: "https://urlhaus.abuse.ch/",
+                    tags: ["urls", "malware", "feed", "abuse-ch"]
+                },
+                {
+                    name: "ThreatFox",
+                    subcategory: "IOC & Malware Feeds",
+                    desc: "abuse.ch free platform sharing C2 servers, domains, hashes, and IOCs linked to malware families.",
+                    url: "https://threatfox.abuse.ch/",
+                    tags: ["iocs", "c2", "feed", "abuse-ch"]
+                },
+                {
+                    name: "CISA KEV",
+                    subcategory: "Vulnerability Catalogs",
+                    desc: "Authoritative catalog of Known Exploited Vulnerabilities actively leveraged by threat actors.",
+                    url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+                    tags: ["cve", "cisa", "exploited", "gov"]
+                },
+                {
+                    name: "NVD",
+                    subcategory: "Vulnerability Catalogs",
+                    desc: "NIST National Vulnerability Database providing CVE scores, CWE mappings, and advisory references.",
+                    url: "https://nvd.nist.gov/",
+                    tags: ["cve", "cvss", "nist", "gov"]
+                }
+            ]
+        },
+
+        /* -------------------------------------------------------------
+         * LEARNING
+         * ------------------------------------------------------------- */
+        {
+            id: "ctf-labs",
+            code: "CTF",
+            name: "Labs & CTF Platforms",
+            discipline: "Learning",
+            desc: "Hands-on offensive, defensive, web, crypto, and binary exploitation practice arenas.",
+            tools: [
+                {
+                    name: "TryHackMe",
+                    subcategory: "Interactive Labs",
+                    desc: "Guided browser-based rooms and learning paths spanning beginner fundamentals to SOC and pentesting.",
+                    url: "https://tryhackme.com/",
+                    tags: ["labs", "beginner", "paths", "browser"]
+                },
+                {
+                    name: "Hack The Box",
+                    subcategory: "Interactive Labs",
+                    desc: "Popular cybersecurity upskilling platform offering live machines, Sherlock DFIR labs, and academies.",
+                    url: "https://www.hackthebox.com/",
+                    tags: ["labs", "red-team", "blue-team", "ctf"]
+                },
+                {
+                    name: "PortSwigger Web Security Academy",
+                    subcategory: "Web & AppSec Training",
+                    desc: "Free, exhaustive web security training hub with interactive labs covering SQLi, XSS, SSRF, and more.",
+                    url: "https://portswigger.net/web-security",
+                    tags: ["web", "appsec", "free", "labs"]
+                },
+                {
+                    name: "picoCTF",
+                    subcategory: "CTF Event & Practice Hubs",
+                    desc: "Carnegie Mellon's free beginner-friendly CTF platform (now part of CyLab Security Academy) with challenge archives.",
+                    url: "https://cylabacademy.org/",
+                    tags: ["ctf", "beginner", "free", "archive"]
+                },
+                {
+                    name: "CTFtime",
+                    subcategory: "CTF Event & Practice Hubs",
+                    desc: "Global calendar, team rankings, and community writeup archive for Capture The Flag competitions.",
+                    url: "https://ctftime.org/",
+                    tags: ["ctf", "calendar", "writeups", "free"]
+                },
+                {
+                    name: "OverTheWire",
+                    subcategory: "CTF Event & Practice Hubs",
+                    desc: "Classic SSH-based wargames including Bandit, Natas, and Leviathan for learning core security concepts.",
+                    url: "https://overthewire.org/wargames/",
+                    tags: ["wargames", "linux", "ssh", "free"]
+                },
+                {
+                    name: "CryptoHack",
+                    subcategory: "Crypto & Pwn Training",
+                    desc: "Free interactive platform teaching modern cryptography through hands-on coding challenges.",
+                    url: "https://cryptohack.org/",
+                    tags: ["crypto", "math", "python", "free"]
+                },
+                {
+                    name: "pwn.college",
+                    subcategory: "Crypto & Pwn Training",
+                    desc: "ASU's free education platform with deep dojos for binary exploitation, Linux, and reverse engineering.",
+                    url: "https://pwn.college/",
+                    github: "https://github.com/pwncollege",
+                    tags: ["pwn", "reversing", "free", "dojo"]
+                }
+            ]
+        },
+
+        {
+            id: "cheat-sheets",
+            code: "CS",
+            name: "Cheat Sheets & Frameworks",
+            discipline: "Learning",
+            desc: "Field-ready methodologies, payload libraries, hardening benchmarks, and security standards.",
+            tools: [
+                {
+                    name: "HackTricks",
+                    subcategory: "Offensive Knowledge Bases",
+                    desc: "Comprehensive wiki of pentesting methodologies, service enumeration guides, and cloud/AD techniques.",
+                    url: "https://hacktricks.wiki/en/index.html",
+                    tags: ["wiki", "methodology", "pentest", "free"]
+                },
+                {
+                    name: "PayloadsAllTheThings",
+                    subcategory: "Payload Collections",
+                    desc: "Community-curated repository of useful payloads and bypasses for web application security testing.",
+                    url: "https://github.com/swisskyrepo/PayloadsAllTheThings",
+                    github: "https://github.com/swisskyrepo/PayloadsAllTheThings",
+                    tags: ["payloads", "bypasses", "web", "github"]
+                },
+                {
+                    name: "RevShells",
+                    subcategory: "Payload Collections",
+                    desc: "Fast client-side reverse shell command generator covering Bash, PowerShell, Python, and listeners.",
+                    url: "https://www.revshells.com/",
+                    github: "https://github.com/0dayCTF/reverse-shell-generator",
+                    tags: ["shells", "generator", "browser", "free"]
+                },
+                {
+                    name: "OWASP Cheat Sheet Series",
+                    subcategory: "Defensive & Hardening Guides",
+                    desc: "Concise, high-value developer cheat sheets on auth, session handling, XSS prevention, and APIs.",
+                    url: "https://cheatsheetseries.owasp.org/",
+                    github: "https://github.com/OWASP/CheatSheetSeries",
+                    tags: ["owasp", "appsec", "defense", "guide"]
+                },
+                {
+                    name: "MITRE D3FEND",
+                    subcategory: "Defensive & Hardening Guides",
+                    desc: "Knowledge graph of cybersecurity countermeasures mapped directly against ATT&CK techniques.",
+                    url: "https://d3fend.mitre.org/",
+                    tags: ["mitre", "defense", "countermeasures"]
+                },
+                {
+                    name: "CIS Benchmarks",
+                    subcategory: "Security Standards",
+                    desc: "Consensus-based secure configuration guides for operating systems, cloud platforms, and containers.",
+                    url: "https://www.cisecurity.org/cis-benchmarks",
+                    tags: ["cis", "hardening", "compliance"]
+                },
+                {
+                    name: "NIST Cybersecurity Framework",
+                    subcategory: "Security Standards",
+                    desc: "NIST CSF 2.0 guidance for governing, identifying, protecting, detecting, and recovering from threats.",
+                    url: "https://www.nist.gov/cyberframework",
+                    tags: ["nist", "grc", "standard", "gov"]
+                }
+            ]
+        },
+
+        {
+            id: "bug-bounty",
+            code: "$$",
+            name: "Bug Bounty & Scanning",
+            discipline: "Learning",
+            desc: "Vulnerability disclosure platforms, automated scanners, template libraries, and reporting tools.",
+            tools: [
+                {
+                    name: "HackerOne",
+                    subcategory: "Bug Bounty Platforms",
+                    desc: "Leading global bug bounty and vulnerability disclosure platform connecting researchers with enterprises.",
+                    url: "https://www.hackerone.com/",
+                    tags: ["bounty", "vdp", "hacktivity"]
+                },
+                {
+                    name: "Bugcrowd",
+                    subcategory: "Bug Bounty Platforms",
+                    desc: "Crowdsourced security platform hosting public and private bug bounty programs and researcher guides.",
+                    url: "https://www.bugcrowd.com/",
+                    tags: ["bounty", "vdp", "crowdsourced"]
+                },
+                {
+                    name: "Intigriti",
+                    subcategory: "Bug Bounty Platforms",
+                    desc: "European ethical hacking and bug bounty platform featuring frequent challenges and CTF articles.",
+                    url: "https://www.intigriti.com/",
+                    tags: ["bounty", "eu", "vdp"]
+                },
+                {
+                    name: "YesWeHack",
+                    subcategory: "Bug Bounty Platforms",
+                    desc: "Global bug bounty platform offering VDPs, private programs, and the Dojo XSS/web practice lab.",
+                    url: "https://www.yeswehack.com/",
+                    tags: ["bounty", "vdp", "dojo"]
+                },
+                {
+                    name: "Greenbone / OpenVAS",
+                    subcategory: "Vulnerability Scanners",
+                    desc: "Open-source network vulnerability scanner and management suite backed by community NVT feeds.",
+                    url: "https://www.greenbone.net/en/",
+                    github: "https://github.com/greenbone/openvas-scanner",
+                    tags: ["scanner", "cve", "network", "oss"]
+                },
+                {
+                    name: "Nuclei Templates",
+                    subcategory: "Detection Templates",
+                    desc: "Official community library of thousands of YAML templates covering CVEs, misconfigs, and exposures.",
+                    url: "https://github.com/projectdiscovery/nuclei-templates",
+                    github: "https://github.com/projectdiscovery/nuclei-templates",
+                    tags: ["yaml", "cve", "nuclei", "oss"]
+                },
+                {
+                    name: "SysReptor",
+                    subcategory: "Pentest Reporting",
+                    desc: "Customizable, Markdown-based penetration testing reporting platform with PDF export and templates.",
+                    url: "https://docs.sysreptor.com/",
+                    github: "https://github.com/Syslifters/sysreptor",
+                    tags: ["reporting", "markdown", "pdf", "oss"]
+                }
+            ]
+        },
+
+        {
+            id: "security-os",
+            code: "OS",
+            name: "Security Operating Systems",
+            discipline: "Learning",
+            desc: "Purpose-built penetration testing, DFIR, malware analysis, and specialized security distros.",
+            tools: [
+                {
+                    name: "Kali Linux",
+                    subcategory: "Penetration Testing Distros",
+                    desc: "OffSec's Debian-based rolling distribution preloaded with hundreds of security auditing tools.",
+                    url: "https://www.kali.org/",
+                    tags: ["linux", "debian", "pentest", "offsec"]
+                },
+                {
+                    name: "Parrot Security",
+                    subcategory: "Penetration Testing Distros",
+                    desc: "Lightweight Debian security distribution tailored for pentesting, privacy, and software development.",
+                    url: "https://www.parrotsec.org/",
+                    tags: ["linux", "debian", "pentest", "privacy"]
+                },
+                {
+                    name: "BlackArch Linux",
+                    subcategory: "Penetration Testing Distros",
+                    desc: "Arch Linux-based penetration testing distribution packaging over 2,800 security tools.",
+                    url: "https://blackarch.org/",
+                    github: "https://github.com/BlackArch/blackarch",
+                    tags: ["linux", "arch", "pentest", "oss"]
+                },
+                {
+                    name: "REMnux",
+                    subcategory: "DFIR & Malware VMs",
+                    desc: "Free Linux toolkit maintained by Lenny Zeltser for reverse-engineering and analyzing malicious software.",
+                    url: "https://remnux.org/",
+                    github: "https://github.com/REMnux",
+                    tags: ["malware", "linux", "reversing", "vm"]
+                },
+                {
+                    name: "FLARE-VM",
+                    subcategory: "DFIR & Malware VMs",
+                    desc: "Mandiant's Windows-based security distribution installer for reverse engineering and malware analysis.",
+                    url: "https://github.com/mandiant/flare-vm",
+                    github: "https://github.com/mandiant/flare-vm",
+                    tags: ["malware", "windows", "mandiant", "vm"]
+                },
+                {
+                    name: "SIFT Workstation",
+                    subcategory: "DFIR & Malware VMs",
+                    desc: "SANS Institute's open-source Ubuntu forensic VM preconfigured for incident response investigations.",
+                    url: "https://www.sans.org/tools/sift-workstation/",
+                    github: "https://github.com/teamdfir/sift",
+                    tags: ["dfir", "sans", "ubuntu", "vm"]
+                },
+                {
+                    name: "CSI Linux",
+                    subcategory: "Hardened & Specialized Distros",
+                    desc: "Free multi-purpose investigation distro focused on OSINT, dark web research, and digital forensics.",
+                    url: "https://csilinux.com/",
+                    tags: ["osint", "dfir", "linux", "vm"]
+                }
+            ]
+        }
+    ]
+};
+    </script>
+
+    <!-- Application Logic & Floating Dots Canvas -->
+    <script>
+/* =====================================================================
+ * SecurityTools — Catalog App & Signature Floating Dots Canvas
+ * Seamless hash-based SPA routing (#/, #/category/<id>, #/all)
+ * ===================================================================== */
+
+(function () {
+    'use strict';
+
+    const catalog = window.SECURITY_TOOLS_CATALOG || { siteConfig: {}, disciplines: [], categories: [] };
+    const siteConfig = catalog.siteConfig || {};
+    const disciplines = Array.isArray(catalog.disciplines) ? catalog.disciplines : [];
+    const categories = Array.isArray(catalog.categories) ? catalog.categories : [];
+
+    // Apply branding from tools-data.js
+    const brandLink = document.getElementById('brandLink');
+    const footerText = document.getElementById('footerText');
+    const navCategories = document.getElementById('navCategories');
+    const navAll = document.getElementById('navAll');
+    const appMain = document.getElementById('appMain');
+
+    if (brandLink && siteConfig.brandLabel) {
+        brandLink.textContent = siteConfig.brandLabel;
+        const safeBrandUrl = sanitizeUrl(siteConfig.brandUrl);
+        if (safeBrandUrl) brandLink.href = safeBrandUrl;
+    }
+    if (footerText && siteConfig.footerText) {
+        footerText.textContent = siteConfig.footerText;
+    }
+
+    // Application state (persists viewMode in sessionStorage gracefully)
+    let viewMode = 'cards';
+    try {
+        const saved = sessionStorage.getItem('st_view_mode');
+        if (saved === 'table' || saved === 'cards') viewMode = saved;
+    } catch (_) { /* ignore storage errors */ }
+
+    const state = {
+        route: { view: 'home', categoryId: null, subSlug: null },
+        homeSearch: '',
+        homeDiscipline: 'All',
+        homeSort: 'name',
+        catSearch: '',
+        catSub: 'All',
+        allSearch: '',
+        allDiscipline: 'All',
+        allCategory: 'All',
+        allSort: 'name'
+    };
+
+    // Flatten tools with parent category metadata for instant global search & #/all
+    const allTools = [];
+    const categoryMap = new Map();
+    const uniqueSubcategories = new Set();
+    let repoCount = 0;
+
+    categories.forEach((cat, catIdx) => {
+        const tools = Array.isArray(cat.tools) ? cat.tools : [];
+        const subMap = new Map();
+
+        tools.forEach((t, tIdx) => {
+            const sub = (t.subcategory || 'General').trim();
+            subMap.set(sub, (subMap.get(sub) || 0) + 1);
+            uniqueSubcategories.add(`${cat.id}::${sub}`);
+            if (sanitizeUrl(t.github)) repoCount++;
+
+            allTools.push({
+                ...t,
+                subcategory: sub,
+                categoryId: cat.id,
+                categoryName: cat.name,
+                categoryCode: cat.code,
+                discipline: cat.discipline,
+                _idx: tIdx
+            });
+        });
+
+        categoryMap.set(cat.id, {
+            ...cat,
+            _num: padNum(catIdx + 1),
+            tools,
+            subcategories: Array.from(subMap.entries()).map(([name, count]) => ({
+                name,
+                slug: slugify(name),
+                count
+            }))
+        });
+    });
+
+    /* -----------------------------------------------------------------
+     * Helpers: Escaping, URL Safety, Formatting
+     * ----------------------------------------------------------------- */
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function sanitizeUrl(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        try {
+            const parsed = new URL(trimmed);
+            if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                return parsed.href;
+            }
+            return null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function getDisplayHost(rawUrl) {
+        const safe = sanitizeUrl(rawUrl);
+        if (!safe) return '';
+        try {
+            return new URL(safe).hostname.replace(/^www\./, '');
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function slugify(str) {
+        return String(str || '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '') || 'general';
+    }
+
+    function padNum(n) {
+        return String(n).padStart(2, '0');
+    }
+
+    function matchesQuery(fields, query) {
+        if (!query) return true;
+        const needle = query.trim().toLowerCase();
+        if (!needle) return true;
+        const hay = fields.join(' ').toLowerCase();
+        return needle.split(/\s+/).every(token => hay.includes(token));
+    }
+
+    function setViewMode(mode) {
+        viewMode = mode === 'table' ? 'table' : 'cards';
+        try {
+            sessionStorage.setItem('st_view_mode', viewMode);
+        } catch (_) { /* ignore */ }
+    }
+
+    function setDocTitle(pageTitle) {
+        const base = siteConfig.title || 'security tools';
+        document.title = pageTitle ? `${pageTitle} — ${base}` : `${base}`;
+    }
+
+    function updateNavActive() {
+        const isAll = state.route.view === 'all';
+        const isHome = state.route.view === 'home';
+        if (navCategories) {
+            if (isHome) navCategories.setAttribute('aria-current', 'page');
+            else navCategories.removeAttribute('aria-current');
+        }
+        if (navAll) {
+            if (isAll) navAll.setAttribute('aria-current', 'page');
+            else navAll.removeAttribute('aria-current');
+        }
+    }
+
+    /* -----------------------------------------------------------------
+     * Cursor Spotlight Glow (Delegated for dynamically rendered cards)
+     * ----------------------------------------------------------------- */
+    appMain.addEventListener('pointermove', (e) => {
+        const card = e.target.closest('.project-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+
+    /* -----------------------------------------------------------------
+     * Card & Table HTML Builders
+     * ----------------------------------------------------------------- */
+    function buildCategoryCard(cat) {
+        const sampleNames = cat.tools.slice(0, 3).map(t => t.name).join(', ');
+        const subCount = cat.subcategories.length;
+        const toolCount = cat.tools.length;
+        const subLabel = `${subCount} ${subCount === 1 ? 'subcategory' : 'subcategories'}`;
+        const toolLabel = `${toolCount} ${toolCount === 1 ? 'tool' : 'tools'}`;
+
+        return `
+            <a href="#/category/${encodeURIComponent(cat.id)}"
+               class="project-card block rounded-xl p-5 flex flex-col justify-between group h-full cursor-pointer">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="text-[10px] font-mono text-zinc-500">No. ${escapeHtml(cat._num)} &middot; ${escapeHtml(cat.code)}</span>
+                        <span class="text-[10px] font-mono text-zinc-400 border border-white/[0.08] rounded px-2 py-0.5 whitespace-nowrap">${escapeHtml(cat.discipline)}</span>
+                    </div>
+                    <h3 class="text-[15px] font-medium text-zinc-200 group-hover:text-white transition-colors mb-2 leading-tight">
+                        ${escapeHtml(cat.name)}
+                    </h3>
+                    <p class="text-[13px] text-zinc-500 font-light leading-relaxed mb-3">
+                        ${escapeHtml(cat.desc)}
+                    </p>
+                    <div class="text-[10.5px] font-mono text-zinc-600 leading-relaxed">
+                        ${escapeHtml(subLabel)} &middot; ${escapeHtml(toolLabel)}
+                    </div>
+                </div>
+                <div class="relative z-10 mt-5 pt-4 border-t border-white/[0.04] flex items-center justify-between gap-2">
+                    <span class="text-[10px] font-mono text-zinc-600 group-hover:text-zinc-400 transition-colors truncate" title="${escapeHtml(sampleNames)}">
+                        ${escapeHtml(sampleNames || `/${cat.id}`)}
+                    </span>
+                    <span class="ext-arrow text-zinc-500 group-hover:text-zinc-200 text-sm shrink-0">&rarr;</span>
+                </div>
+            </a>
+        `;
+    }
+
+    function buildToolCard(tool, idx, showCategory) {
+        const primaryUrl = sanitizeUrl(tool.url) || sanitizeUrl(tool.github) || '#';
+        const githubUrl = sanitizeUrl(tool.github);
+        const showGithubPill = Boolean(githubUrl && githubUrl !== primaryUrl);
+        const host = getDisplayHost(primaryUrl);
+        const tags = Array.isArray(tool.tags) ? tool.tags.slice(0, 3) : [];
+        const badgeText = showCategory ? `${tool.categoryCode} · ${tool.subcategory}` : tool.subcategory;
+
+        const tagsHtml = tags.length > 0
+            ? `<div class="flex flex-wrap gap-1.5 mt-3">
+                   ${tags.map(tag => `<span class="text-[10px] font-mono text-zinc-500 bg-white/[0.03] border border-white/[0.06] rounded px-1.5 py-0.5">${escapeHtml(tag)}</span>`).join('')}
+               </div>`
+            : '';
+
+        return `
+            <article class="project-card rounded-xl p-5 flex flex-col justify-between group h-full">
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="text-[10px] font-mono text-zinc-500 shrink-0">No. ${padNum(idx + 1)}</span>
+                        <span class="text-[10px] font-mono text-zinc-400 border border-white/[0.08] rounded px-2 py-0.5 truncate max-w-[72%]" title="${escapeHtml(badgeText)}">${escapeHtml(badgeText)}</span>
+                    </div>
+                    <h3 class="text-[15px] font-medium text-zinc-200 group-hover:text-white transition-colors mb-2 leading-tight">
+                        <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="focus:outline-none hover:underline decoration-white/25 underline-offset-4">
+                            ${escapeHtml(tool.name)}
+                        </a>
+                    </h3>
+                    <p class="text-[13px] text-zinc-500 font-light leading-relaxed">
+                        ${escapeHtml(tool.desc)}
+                    </p>
+                    ${tagsHtml}
+                </div>
+                <div class="relative z-10 mt-6 pt-4 border-t border-white/[0.04] flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="text-[10.5px] font-mono text-zinc-500 hover:text-zinc-200 transition-colors truncate">
+                            ${escapeHtml(host || 'official link')}
+                        </a>
+                        ${showGithubPill
+                            ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill shrink-0">GitHub &nearr;</a>`
+                            : ''}
+                    </div>
+                    <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+                       aria-label="Open ${escapeHtml(tool.name)}"
+                       class="ext-arrow text-zinc-500 group-hover:text-zinc-200 text-sm shrink-0">&nearr;</a>
+                </div>
+            </article>
+        `;
+    }
+
+    function buildToolsTable(tools, showCategory) {
+        const rows = tools.map(tool => {
+            const primaryUrl = sanitizeUrl(tool.url) || sanitizeUrl(tool.github) || '#';
+            const githubUrl = sanitizeUrl(tool.github);
+            const showGithubPill = Boolean(githubUrl && githubUrl !== primaryUrl);
+            const host = getDisplayHost(primaryUrl);
+            const tags = Array.isArray(tool.tags) ? tool.tags : [];
+
+            return `
+                <tr>
+                    <td class="whitespace-nowrap">
+                        <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer"
+                           class="text-[13.5px] font-medium text-zinc-200 hover:text-white transition-colors">
+                            ${escapeHtml(tool.name)}
+                        </a>
+                        ${showCategory
+                            ? `<div class="mt-0.5"><a href="#/category/${encodeURIComponent(tool.categoryId)}" class="text-[10px] font-mono text-zinc-500 hover:text-zinc-300 transition-colors">${escapeHtml(tool.categoryName)}</a></div>`
+                            : ''}
+                    </td>
+                    <td class="text-[12.5px] text-zinc-400 font-light leading-relaxed min-w-[260px]">
+                        ${escapeHtml(tool.desc)}
+                        ${tags.length ? `<div class="mt-1.5 flex flex-wrap gap-1">${tags.slice(0, 4).map(t => `<span class="text-[9.5px] font-mono text-zinc-600">${escapeHtml(t)}</span>`).join('<span class="text-[9.5px] font-mono text-zinc-700">&middot;</span>')}</div>` : ''}
+                    </td>
+                    <td class="whitespace-nowrap">
+                        <span class="text-[10.5px] font-mono text-zinc-400 border border-white/[0.07] rounded px-2 py-0.5">${escapeHtml(tool.subcategory)}</span>
+                    </td>
+                    <td class="whitespace-nowrap">
+                        <div class="flex items-center gap-1.5">
+                            <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill">${escapeHtml(host || 'visit')} &nearr;</a>
+                            ${showGithubPill ? `<a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener noreferrer" class="link-pill">GitHub &nearr;</a>` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+
+        return `
+            <div class="glass-panel rounded-xl overflow-x-auto thin-scroll">
+                <table class="catalog-table">
+                    <thead>
+                        <tr>
+                            <th>tool</th>
+                            <th>description</th>
+                            <th>subcategory</th>
+                            <th>links</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    function buildEmptyState(message, resetBtnId, resetLabel) {
+        return `
+            <div class="glass-panel rounded-xl p-10 text-center">
+                <p class="text-[13px] font-mono text-zinc-400 mb-3">${escapeHtml(message)}</p>
+                ${resetBtnId ? `<button id="${escapeHtml(resetBtnId)}" type="button" class="filter-pill rounded-lg px-3.5 py-1.5 text-[11px] font-mono">${escapeHtml(resetLabel || 'reset filters')}</button>` : ''}
+            </div>
+        `;
+    }
+
+    function buildViewToggle() {
+        return `
+            <div class="flex items-center gap-1" role="group" aria-label="Layout view">
+                <button type="button" data-view="cards" aria-pressed="${viewMode === 'cards'}" class="filter-pill rounded-lg px-2.5 py-1.5 text-[11px] font-mono">cards</button>
+                <button type="button" data-view="table" aria-pressed="${viewMode === 'table'}" class="filter-pill rounded-lg px-2.5 py-1.5 text-[11px] font-mono">table</button>
+            </div>
+        `;
+    }
+
+    /* -----------------------------------------------------------------
+     * View: Home / Categories Directory (#/)
+     * ----------------------------------------------------------------- */
+    function renderHome(animateView) {
+        setDocTitle('');
+        const allCats = Array.from(categoryMap.values());
+
+        const disciplineCounts = { All: allCats.length };
+        disciplines.forEach(d => {
+            disciplineCounts[d] = allCats.filter(c => c.discipline === d).length;
+        });
+
+        appMain.innerHTML = `
+            <div class="${animateView ? 'view-enter' : ''}">
+                <!-- Header & Search Controls -->
+                <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-light text-zinc-100 mb-2 tracking-tight">${escapeHtml(siteConfig.title || 'security tools')}</h1>
+                        <p class="text-[13px] font-mono text-zinc-500">${escapeHtml(siteConfig.subtitle || '')}</p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-2 w-full sm:w-auto">
+                        <input
+                            type="text"
+                            id="activeSearchInput"
+                            value="${escapeHtml(state.homeSearch)}"
+                            placeholder="Search tools, categories, tags... (/)"
+                            autocomplete="off"
+                            spellcheck="false"
+                            class="search-input w-full sm:w-80 rounded-lg px-4 py-2.5 text-[13px] font-mono text-zinc-200"
+                        >
+                        <div id="homeCount" class="text-[11px] font-mono text-zinc-500 tracking-wide ml-1 sm:ml-0"></div>
+                    </div>
+                </div>
+
+                <!-- Compact Stats Strip -->
+                <div class="mb-7 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-mono text-zinc-500">
+                    <span><strong class="text-zinc-300 font-normal">${allTools.length}</strong> verified tools</span>
+                    <span class="text-zinc-700">&middot;</span>
+                    <span><strong class="text-zinc-300 font-normal">${allCats.length}</strong> categories</span>
+                    <span class="text-zinc-700">&middot;</span>
+                    <span><strong class="text-zinc-300 font-normal">${uniqueSubcategories.size}</strong> subcategories</span>
+                    <span class="text-zinc-700">&middot;</span>
+                    <span><strong class="text-zinc-300 font-normal">${repoCount}</strong> open-source repos</span>
+                </div>
+
+                <!-- Discipline Tabs & Sort -->
+                <div class="mb-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div id="homeDisciplines" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1" role="group" aria-label="Filter by discipline">
+                        ${['All', ...disciplines].map(d => `
+                            <button type="button" data-discipline="${escapeHtml(d)}"
+                                    aria-pressed="${state.homeDiscipline === d}"
+                                    class="filter-pill rounded-lg px-3 py-1.5 text-[11.5px] font-mono">
+                                ${escapeHtml(d.toLowerCase())} <span class="text-zinc-600 ml-1">${disciplineCounts[d] || 0}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center gap-2.5 self-start md:self-auto shrink-0">
+                        <label for="homeSort" class="text-[11px] font-mono text-zinc-600">sort:</label>
+                        <select id="homeSort" class="glass-select rounded-lg px-3 py-1.5 text-[11.5px] font-mono">
+                            <option value="name" ${state.homeSort === 'name' ? 'selected' : ''}>a–z</option>
+                            <option value="count" ${state.homeSort === 'count' ? 'selected' : ''}>most tools</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dynamic Results Area -->
+                <div id="homeResults"></div>
+            </div>
+        `;
+
+        const searchEl = document.getElementById('activeSearchInput');
+        const sortEl = document.getElementById('homeSort');
+        const discWrap = document.getElementById('homeDisciplines');
+
+        searchEl.addEventListener('input', (e) => {
+            state.homeSearch = e.target.value;
+            updateHomeResults();
+        });
+
+        sortEl.addEventListener('change', (e) => {
+            state.homeSort = e.target.value;
+            updateHomeResults();
+        });
+
+        discWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-discipline]');
+            if (!btn) return;
+            state.homeDiscipline = btn.dataset.discipline;
+            discWrap.querySelectorAll('button[data-discipline]').forEach(b => {
+                b.setAttribute('aria-pressed', String(b.dataset.discipline === state.homeDiscipline));
+            });
+            updateHomeResults();
+        });
+
+        updateHomeResults();
+    }
+
+    function updateHomeResults() {
+        const resultsEl = document.getElementById('homeResults');
+        const countEl = document.getElementById('homeCount');
+        if (!resultsEl || !countEl) return;
+
+        const allCats = Array.from(categoryMap.values());
+        const query = state.homeSearch.trim();
+        const disc = state.homeDiscipline;
+
+        let filteredCats = allCats.filter(c => disc === 'All' || c.discipline === disc);
+        if (query) {
+            filteredCats = filteredCats.filter(c =>
+                matchesQuery([c.name, c.code, c.discipline, c.desc, ...c.subcategories.map(s => s.name)], query)
+            );
+        }
+
+        if (state.homeSort === 'count') {
+            filteredCats.sort((a, b) => b.tools.length - a.tools.length || a.name.localeCompare(b.name));
+        } else {
+            filteredCats.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        if (!query) {
+            const totalVisibleTools = filteredCats.reduce((sum, c) => sum + c.tools.length, 0);
+            countEl.textContent = `showing ${filteredCats.length} of ${allCats.length} categories · ${totalVisibleTools} tools`;
+            if (filteredCats.length === 0) {
+                resultsEl.innerHTML = buildEmptyState('no categories match this filter.', 'resetHomeFilters', 'show all categories');
+                bindReset('resetHomeFilters', () => {
+                    state.homeDiscipline = 'All';
+                    state.homeSearch = '';
+                    renderHome(false);
+                });
+                return;
+            }
+            resultsEl.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    ${filteredCats.map(buildCategoryCard).join('')}
+                </div>
+            `;
+            return;
+        }
+
+        // Active search: show matching categories strip AND matching tools directly
+        const matchingTools = allTools.filter(t => {
+            if (disc !== 'All' && t.discipline !== disc) return false;
+            return matchesQuery([
+                t.name,
+                t.desc,
+                t.subcategory,
+                t.categoryName,
+                t.categoryCode,
+                t.discipline,
+                ...(Array.isArray(t.tags) ? t.tags : [])
+            ], query);
+        });
+
+        countEl.textContent = `${matchingTools.length} ${matchingTools.length === 1 ? 'tool' : 'tools'} · ${filteredCats.length} ${filteredCats.length === 1 ? 'category' : 'categories'}`;
+
+        if (filteredCats.length === 0 && matchingTools.length === 0) {
+            resultsEl.innerHTML = buildEmptyState(`no tools or categories found for "${query}".`, 'resetHomeFilters', 'clear search');
+            bindReset('resetHomeFilters', () => {
+                state.homeSearch = '';
+                state.homeDiscipline = 'All';
+                renderHome(false);
+            });
+            return;
+        }
+
+        const catsSection = filteredCats.length > 0
+            ? `
+                <div class="mb-8">
+                    <div class="text-[11px] font-mono text-zinc-500 mb-3">matching categories (${filteredCats.length})</div>
+                    <div class="flex flex-wrap gap-2">
+                        ${filteredCats.map(c => `
+                            <a href="#/category/${encodeURIComponent(c.id)}" class="filter-pill rounded-lg px-3 py-1.5 text-[11.5px] font-mono inline-flex items-center gap-2">
+                                <span class="text-zinc-500">${escapeHtml(c.code)}</span>
+                                <span>${escapeHtml(c.name)}</span>
+                                <span class="text-zinc-600">${c.tools.length}</span>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `
+            : '';
+
+        const toolsSection = matchingTools.length > 0
+            ? `
+                <div>
+                    <div class="text-[11px] font-mono text-zinc-500 mb-3">matching tools (${matchingTools.length})</div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                        ${matchingTools.map((t, i) => buildToolCard(t, i, true)).join('')}
+                    </div>
+                </div>
+            `
+            : '';
+
+        resultsEl.innerHTML = catsSection + toolsSection;
+    }
+
+    /* -----------------------------------------------------------------
+     * View: Category Detail (#/category/<id>[/<subSlug>])
+     * ----------------------------------------------------------------- */
+    function renderCategory(categoryId, subSlug, animateView) {
+        const cat = categoryMap.get(categoryId);
+        if (!cat) {
+            setDocTitle('not found');
+            appMain.innerHTML = `
+                <div class="view-enter">
+                    <div class="mb-6">
+                        <a href="#/" class="text-[12px] font-mono text-zinc-500 hover:text-zinc-200 transition-colors">&larr; all categories</a>
+                    </div>
+                    ${buildEmptyState(`category "${categoryId}" was not found.`, '', '')}
+                </div>
+            `;
+            return;
+        }
+
+        // Resolve subcategory from route slug if present
+        if (subSlug) {
+            const matchedSub = cat.subcategories.find(s => s.slug === subSlug);
+            state.catSub = matchedSub ? matchedSub.name : 'All';
+        } else if (animateView) {
+            state.catSub = 'All';
+        }
+
+        setDocTitle(cat.name);
+
+        appMain.innerHTML = `
+            <div class="${animateView ? 'view-enter' : ''}">
+                <!-- Breadcrumb -->
+                <div class="mb-6 flex items-center gap-3 text-[11.5px] font-mono text-zinc-500">
+                    <a href="#/" class="hover:text-zinc-200 transition-colors">&larr; all categories</a>
+                    <span class="text-zinc-700">/</span>
+                    <span class="text-zinc-400">${escapeHtml(cat.code)}</span>
+                    <span class="border border-white/[0.08] rounded px-2 py-0.5 text-[10px] text-zinc-400">${escapeHtml(cat.discipline)}</span>
+                </div>
+
+                <!-- Header & Search -->
+                <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-light text-zinc-100 mb-2 tracking-tight">${escapeHtml(cat.name)}</h1>
+                        <p class="text-[13px] font-mono text-zinc-500 max-w-2xl">${escapeHtml(cat.desc)}</p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-2 w-full sm:w-auto">
+                        <input
+                            type="text"
+                            id="activeSearchInput"
+                            value="${escapeHtml(state.catSearch)}"
+                            placeholder="Filter ${cat.tools.length} tools... (/)"
+                            autocomplete="off"
+                            spellcheck="false"
+                            class="search-input w-full sm:w-72 rounded-lg px-4 py-2.5 text-[13px] font-mono text-zinc-200"
+                        >
+                        <div id="catCount" class="text-[11px] font-mono text-zinc-500 tracking-wide ml-1 sm:ml-0"></div>
+                    </div>
+                </div>
+
+                <!-- Subcategory Pills & Cards/Table Toggle -->
+                <div class="mb-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div id="catSubs" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1" role="group" aria-label="Filter by subcategory">
+                        <button type="button" data-sub="All" aria-pressed="${state.catSub === 'All'}" class="filter-pill rounded-lg px-3 py-1.5 text-[11px] font-mono">
+                            all <span class="text-zinc-600 ml-1">${cat.tools.length}</span>
+                        </button>
+                        ${cat.subcategories.map(s => `
+                            <button type="button" data-sub="${escapeHtml(s.name)}" aria-pressed="${state.catSub === s.name}" class="filter-pill rounded-lg px-3 py-1.5 text-[11px] font-mono">
+                                ${escapeHtml(s.name)} <span class="text-zinc-600 ml-1">${s.count}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="self-start lg:self-auto shrink-0" id="catViewToggle">
+                        ${buildViewToggle()}
+                    </div>
+                </div>
+
+                <!-- Tools Area -->
+                <div id="catResults"></div>
+            </div>
+        `;
+
+        const searchEl = document.getElementById('activeSearchInput');
+        const subsWrap = document.getElementById('catSubs');
+        const toggleWrap = document.getElementById('catViewToggle');
+
+        searchEl.addEventListener('input', (e) => {
+            state.catSearch = e.target.value;
+            updateCategoryResults(cat);
+        });
+
+        subsWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-sub]');
+            if (!btn) return;
+            state.catSub = btn.dataset.sub;
+            subsWrap.querySelectorAll('button[data-sub]').forEach(b => {
+                b.setAttribute('aria-pressed', String(b.dataset.sub === state.catSub));
+            });
+            updateCategoryResults(cat);
+        });
+
+        toggleWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-view]');
+            if (!btn) return;
+            setViewMode(btn.dataset.view);
+            toggleWrap.querySelectorAll('button[data-view]').forEach(b => {
+                b.setAttribute('aria-pressed', String(b.dataset.view === viewMode));
+            });
+            updateCategoryResults(cat);
+        });
+
+        updateCategoryResults(cat);
+    }
+
+    function updateCategoryResults(cat) {
+        const resultsEl = document.getElementById('catResults');
+        const countEl = document.getElementById('catCount');
+        if (!resultsEl || !countEl) return;
+
+        const filtered = cat.tools.filter(t => {
+            if (state.catSub !== 'All' && (t.subcategory || 'General').trim() !== state.catSub) return false;
+            return matchesQuery([
+                t.name,
+                t.desc,
+                t.subcategory,
+                ...(Array.isArray(t.tags) ? t.tags : [])
+            ], state.catSearch);
+        });
+
+        countEl.textContent = `showing ${filtered.length} of ${cat.tools.length}`;
+
+        if (filtered.length === 0) {
+            resultsEl.innerHTML = buildEmptyState('no tools match the current filter.', 'resetCatFilters', 'reset filters');
+            bindReset('resetCatFilters', () => {
+                state.catSearch = '';
+                state.catSub = 'All';
+                renderCategory(cat.id, null, false);
+            });
+            return;
+        }
+
+        if (viewMode === 'table') {
+            resultsEl.innerHTML = buildToolsTable(filtered, false);
+        } else {
+            resultsEl.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    ${filtered.map((t, i) => buildToolCard(t, i, false)).join('')}
+                </div>
+            `;
+        }
+    }
+
+    /* -----------------------------------------------------------------
+     * View: All Tools Directory (#/all)
+     * ----------------------------------------------------------------- */
+    function renderAllTools(animateView) {
+        setDocTitle('all tools');
+        const allCatsSorted = Array.from(categoryMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+
+        appMain.innerHTML = `
+            <div class="${animateView ? 'view-enter' : ''}">
+                <!-- Header & Search -->
+                <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+                    <div>
+                        <h1 class="text-3xl sm:text-4xl font-light text-zinc-100 mb-2 tracking-tight">all tools</h1>
+                        <p class="text-[13px] font-mono text-zinc-500">complete searchable index across ${categories.length} categories &amp; ${uniqueSubcategories.size} subcategories.</p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-2 w-full sm:w-auto">
+                        <input
+                            type="text"
+                            id="activeSearchInput"
+                            value="${escapeHtml(state.allSearch)}"
+                            placeholder="Search all ${allTools.length} tools... (/)"
+                            autocomplete="off"
+                            spellcheck="false"
+                            class="search-input w-full sm:w-80 rounded-lg px-4 py-2.5 text-[13px] font-mono text-zinc-200"
+                        >
+                        <div id="allCount" class="text-[11px] font-mono text-zinc-500 tracking-wide ml-1 sm:ml-0"></div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="mb-7 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                    <div id="allDisciplines" class="flex items-center gap-2 overflow-x-auto thin-scroll pb-1" role="group" aria-label="Filter by discipline">
+                        ${['All', ...disciplines].map(d => `
+                            <button type="button" data-discipline="${escapeHtml(d)}"
+                                    aria-pressed="${state.allDiscipline === d}"
+                                    class="filter-pill rounded-lg px-3 py-1.5 text-[11px] font-mono">
+                                ${escapeHtml(d.toLowerCase())}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <select id="allCategorySelect" aria-label="Filter by category" class="glass-select rounded-lg px-3 py-1.5 text-[11.5px] font-mono">
+                            <option value="All">all categories</option>
+                            ${allCatsSorted.map(c => `<option value="${escapeHtml(c.id)}" ${state.allCategory === c.id ? 'selected' : ''}>${escapeHtml(c.name)} (${c.tools.length})</option>`).join('')}
+                        </select>
+                        <select id="allSortSelect" aria-label="Sort tools" class="glass-select rounded-lg px-3 py-1.5 text-[11.5px] font-mono">
+                            <option value="name" ${state.allSort === 'name' ? 'selected' : ''}>sort: a–z</option>
+                            <option value="category" ${state.allSort === 'category' ? 'selected' : ''}>sort: category</option>
+                        </select>
+                        <div id="allViewToggle">
+                            ${buildViewToggle()}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div id="allResults"></div>
+            </div>
+        `;
+
+        const searchEl = document.getElementById('activeSearchInput');
+        const discWrap = document.getElementById('allDisciplines');
+        const catSelect = document.getElementById('allCategorySelect');
+        const sortSelect = document.getElementById('allSortSelect');
+        const toggleWrap = document.getElementById('allViewToggle');
+
+        searchEl.addEventListener('input', (e) => {
+            state.allSearch = e.target.value;
+            updateAllResults();
+        });
+
+        discWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-discipline]');
+            if (!btn) return;
+            state.allDiscipline = btn.dataset.discipline;
+            discWrap.querySelectorAll('button[data-discipline]').forEach(b => {
+                b.setAttribute('aria-pressed', String(b.dataset.discipline === state.allDiscipline));
+            });
+            updateAllResults();
+        });
+
+        catSelect.addEventListener('change', (e) => {
+            state.allCategory = e.target.value;
+            updateAllResults();
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            state.allSort = e.target.value;
+            updateAllResults();
+        });
+
+        toggleWrap.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-view]');
+            if (!btn) return;
+            setViewMode(btn.dataset.view);
+            toggleWrap.querySelectorAll('button[data-view]').forEach(b => {
+                b.setAttribute('aria-pressed', String(b.dataset.view === viewMode));
+            });
+            updateAllResults();
+        });
+
+        updateAllResults();
+    }
+
+    function updateAllResults() {
+        const resultsEl = document.getElementById('allResults');
+        const countEl = document.getElementById('allCount');
+        if (!resultsEl || !countEl) return;
+
+        const filtered = allTools.filter(t => {
+            if (state.allDiscipline !== 'All' && t.discipline !== state.allDiscipline) return false;
+            if (state.allCategory !== 'All' && t.categoryId !== state.allCategory) return false;
+            return matchesQuery([
+                t.name,
+                t.desc,
+                t.subcategory,
+                t.categoryName,
+                t.categoryCode,
+                t.discipline,
+                ...(Array.isArray(t.tags) ? t.tags : [])
+            ], state.allSearch);
+        });
+
+        if (state.allSort === 'category') {
+            filtered.sort((a, b) => a.categoryName.localeCompare(b.categoryName) || a.subcategory.localeCompare(b.subcategory) || a.name.localeCompare(b.name));
+        } else {
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        countEl.textContent = `showing ${filtered.length} of ${allTools.length}`;
+
+        if (filtered.length === 0) {
+            resultsEl.innerHTML = buildEmptyState('no tools match the current filters.', 'resetAllFilters', 'reset filters');
+            bindReset('resetAllFilters', () => {
+                state.allSearch = '';
+                state.allDiscipline = 'All';
+                state.allCategory = 'All';
+                renderAllTools(false);
+            });
+            return;
+        }
+
+        if (viewMode === 'table') {
+            resultsEl.innerHTML = buildToolsTable(filtered, true);
+        } else {
+            resultsEl.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    ${filtered.map((t, i) => buildToolCard(t, i, true)).join('')}
+                </div>
+            `;
+        }
+    }
+
+    function bindReset(id, handler) {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', handler);
+    }
+
+    /* -----------------------------------------------------------------
+     * Hash Router
+     * ----------------------------------------------------------------- */
+    function parseHash() {
+        const raw = window.location.hash.replace(/^#/, '');
+        const clean = raw.replace(/^\/+/, '').replace(/\/+$/, '');
+        if (!clean) return { view: 'home', categoryId: null, subSlug: null };
+
+        const parts = clean.split('/').map(p => {
+            try { return decodeURIComponent(p); } catch (_) { return p; }
+        });
+
+        if (parts[0] === 'all') {
+            return { view: 'all', categoryId: null, subSlug: null };
+        }
+        if (parts[0] === 'category' && parts[1]) {
+            return { view: 'category', categoryId: parts[1], subSlug: parts[2] || null };
+        }
+        return { view: 'home', categoryId: null, subSlug: null };
+    }
+
+    function navigate(scrollToTop) {
+        const prev = state.route;
+        const next = parseHash();
+        const routeChanged = prev.view !== next.view || prev.categoryId !== next.categoryId;
+
+        if (routeChanged && next.view === 'category') {
+            state.catSearch = '';
+        }
+
+        state.route = next;
+        updateNavActive();
+
+        if (next.view === 'category') {
+            renderCategory(next.categoryId, next.subSlug, routeChanged);
+        } else if (next.view === 'all') {
+            renderAllTools(routeChanged);
+        } else {
+            renderHome(routeChanged);
+        }
+
+        if (scrollToTop && routeChanged) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    window.addEventListener('hashchange', () => navigate(true));
+
+    /* -----------------------------------------------------------------
+     * Keyboard Shortcuts (/ to search, ESC to clear/blur)
+     * ----------------------------------------------------------------- */
+    window.addEventListener('keydown', (e) => {
+        const activeSearch = document.getElementById('activeSearchInput');
+        if (!activeSearch) return;
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+        if (e.key === '/' && !isTyping) {
+            e.preventDefault();
+            activeSearch.focus();
+            activeSearch.select();
+        } else if (e.key === 'Escape' && document.activeElement === activeSearch) {
+            if (activeSearch.value) {
+                activeSearch.value = '';
+                activeSearch.dispatchEvent(new Event('input', { bubbles: true }));
+            } else {
+                activeSearch.blur();
+            }
+        }
+    });
+
+    /* -----------------------------------------------------------------
+     * Signature Floating Dots Background (from peter-stewart.com/projects)
+     * ----------------------------------------------------------------- */
+    const canvas = document.getElementById('dotsCanvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let dots = [];
+    const mouse = { x: null, y: null, radius: 150 };
+
+    class Dot {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.35;
+            this.vy = (Math.random() - 0.5) * 0.35;
+            this.radius = Math.random() * 1.5 + 0.7;
+            this.alpha = Math.random() * 0.35 + 0.2;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            if (this.x < 0) this.x = width;
+            if (this.x > width) this.x = 0;
+            if (this.y < 0) this.y = height;
+            if (this.y > height) this.y = 0;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(228, 233, 242, ${this.alpha})`;
+            ctx.fill();
+        }
+    }
+
+    function initDots() {
+        if (!canvas || !ctx) return;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(90, Math.max(45, Math.floor((width * height) / 18000)));
+        dots = [];
+        for (let i = 0; i < count; i++) {
+            dots.push(new Dot());
+        }
+    }
+
+    function drawConnections() {
+        const maxDistSq = 135 * 135;
+        for (let i = 0; i < dots.length; i++) {
+            for (let j = i + 1; j < dots.length; j++) {
+                const dx = dots[i].x - dots[j].x;
+                const dy = dots[i].y - dots[j].y;
+                const distSq = dx * dx + dy * dy;
+
+                if (distSq < maxDistSq) {
+                    ctx.beginPath();
+                    ctx.moveTo(dots[i].x, dots[i].y);
+                    ctx.lineTo(dots[j].x, dots[j].y);
+                    ctx.strokeStyle = `rgba(210, 218, 230, ${(1 - distSq / maxDistSq) * 0.11})`;
+                    ctx.lineWidth = 0.6;
+                    ctx.stroke();
+                }
+            }
+
+            if (mouse.x !== null && mouse.y !== null) {
+                const mdx = dots[i].x - mouse.x;
+                const mdy = dots[i].y - mouse.y;
+                const mDistSq = mdx * mdx + mdy * mdy;
+                const mMaxSq = mouse.radius * mouse.radius;
+
+                if (mDistSq < mMaxSq) {
+                    ctx.beginPath();
+                    ctx.moveTo(dots[i].x, dots[i].y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.strokeStyle = `rgba(228, 233, 242, ${(1 - mDistSq / mMaxSq) * 0.22})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function drawFrame() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < dots.length; i++) {
+            if (!prefersReducedMotion) dots[i].update();
+            dots[i].draw();
+        }
+        drawConnections();
+    }
+
+    function animate() {
+        drawFrame();
+        if (!prefersReducedMotion) {
+            requestAnimationFrame(animate);
+        }
+    }
+
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+    window.addEventListener('resize', () => {
+        initDots();
+        if (prefersReducedMotion) drawFrame();
+    });
+
+    // Boot
+    initDots();
+    animate();
+    navigate(false);
+})();
+    </script>
+</body>
+</html>
